@@ -2,9 +2,11 @@
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.error
 import urllib.request
 
@@ -12,6 +14,12 @@ ENV_PATH = os.path.expanduser("~/.config/openrouter/.env")
 OPENROUTER_BASE = "https://openrouter.ai/api/v1"
 
 URL_RE = re.compile(r"^[a-zA-Z][a-zA-Z0-9+.-]*://")
+
+# Los videos descargados (y las copias que se hacen de ellos) viven aqui y se
+# borran antes de 24 h. Se usa /tmp porque ademas se vacia al reiniciar.
+TTL_SECONDS = 24 * 3600 - 600
+JOB_PREFIX = "job-"
+EXPIRY_FILE = ".caduca"
 
 
 def load_api_key():
@@ -44,6 +52,65 @@ def check_binaries():
 
 def is_url(source):
     return bool(URL_RE.match(source))
+
+
+def media_root():
+    base = "/tmp" if os.name == "posix" else tempfile.gettempdir()
+    uid = os.getuid() if hasattr(os, "getuid") else "u"
+    root = os.path.join(base, f"vervideo-{uid}")
+    os.makedirs(root, mode=0o700, exist_ok=True)
+    info = os.lstat(root)
+    if not stat.S_ISDIR(info.st_mode) or (hasattr(os, "getuid") and info.st_uid != os.getuid()):
+        sys.exit(f"{root} no es una carpeta tuya: no descargo nada ahi.")
+    return os.path.realpath(root)
+
+
+def _expiry(jobdir):
+    try:
+        with open(os.path.join(jobdir, EXPIRY_FILE)) as f:
+            return float(f.read())
+    except (OSError, ValueError):
+        try:
+            return os.path.getmtime(jobdir) + TTL_SECONDS
+        except OSError:
+            return 0
+
+
+def purge_expired():
+    """Borra las descargas caducadas. Se llama en cada ejecucion."""
+    root = media_root()
+    for name in os.listdir(root):
+        jobdir = os.path.join(root, name)
+        if name.startswith(JOB_PREFIX) and not os.path.islink(jobdir) and _expiry(jobdir) <= time.time():
+            shutil.rmtree(jobdir, ignore_errors=True)
+
+
+def wait_and_delete(jobdir):
+    """Proceso en segundo plano: borra `jobdir` cuando caduca. Mira el reloj
+    real cada pocos minutos, asi que la suspension del equipo no lo retrasa."""
+    jobdir = os.path.realpath(jobdir)
+    if os.path.dirname(jobdir) != media_root() or not os.path.basename(jobdir).startswith(JOB_PREFIX):
+        return
+    while os.path.isdir(jobdir):
+        left = _expiry(jobdir) - time.time()
+        if left <= 0:
+            shutil.rmtree(jobdir, ignore_errors=True)
+            return
+        time.sleep(min(300, left))
+
+
+def new_media_dir():
+    """Carpeta temporal que se borra sola antes de 24 h."""
+    purge_expired()
+    jobdir = tempfile.mkdtemp(prefix=JOB_PREFIX, dir=media_root())
+    with open(os.path.join(jobdir, EXPIRY_FILE), "w") as f:
+        f.write(str(time.time() + TTL_SECONDS))
+    subprocess.Popen(
+        [sys.executable, os.path.abspath(__file__), "--borrar-al-caducar", jobdir],
+        stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+        start_new_session=True, close_fds=True,
+    )
+    return jobdir
 
 
 def resolve_source(source, workdir):
@@ -120,3 +187,8 @@ def make_workdir(out_dir=None):
         os.makedirs(out_dir, exist_ok=True)
         return out_dir
     return tempfile.mkdtemp(prefix="vervideo_")
+
+
+if __name__ == "__main__":
+    if len(sys.argv) == 3 and sys.argv[1] == "--borrar-al-caducar":
+        wait_and_delete(sys.argv[2])

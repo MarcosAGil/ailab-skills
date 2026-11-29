@@ -168,10 +168,10 @@
     {
       "id": "vervideo",
       "name": "Ver vídeo",
-      "version": "2.0.1",
+      "version": "2.1.0",
       "channel": "beta",
       "path": "skills/vervideo",
-      "description": "Análisis de vídeos locales o públicos en modos completo y mini mediante OpenRouter.",
+      "description": "Análisis de vídeos locales o públicos: Gemini 4 Hydrogen con Antigravity u OpenRouter, y modo mini editorial.",
       "minimum_python": "3.9",
       "clients": [
         "claude-code",
@@ -201,6 +201,28 @@
           "--help"
         ],
         "expect": "--escena"
+      },
+      "guide_references": [],
+      "clients": [
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "refinado-ugc",
+      "name": "Refinado UGC",
+      "version": "0.2.0",
+      "channel": "beta",
+      "path": "skills/refinado-ugc",
+      "description": "Posproducción de UGC generado con IA: LUT de cámara real y voz reparada con AILAB.",
+      "minimum_python": "3.9",
+      "self_test": {
+        "command": "python3",
+        "args": [
+          "scripts/refinar.py",
+          "--help"
+        ],
+        "expect": "preparar"
       },
       "guide_references": [],
       "clients": [

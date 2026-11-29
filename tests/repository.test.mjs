@@ -14,11 +14,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('el registro público y todas las skills son válidos', () => {
   const result = validateRepository();
   assert.equal(result.registry.schema_version, 1);
-  assert.deepEqual(result.registry.skills.map((skill) => skill.id), ['ailab', 'estilo-espontaneo-viral', 'estilo-amateur-ccd', 'estilo-ugc', 'estilo-cinematografico', 'estilo-spot-comercial', 'refinar-prompt', 'personaje-consistente', 'vervideo', 'entorno-consistente', 'search']);
+  assert.deepEqual(result.registry.skills.map((skill) => skill.id), ['ailab', 'estilo-espontaneo-viral', 'estilo-amateur-ccd', 'estilo-ugc', 'estilo-cinematografico', 'estilo-spot-comercial', 'refinar-prompt', 'personaje-consistente', 'vervideo', 'entorno-consistente', 'refinado-ugc', 'search']);
   assert.ok(result.results[0].files > 10);
   // Las skills oficiales de la comunidad publican en la guía de la web solo su SKILL.md.
-  for (const skill of [...result.registry.skills.slice(1, 8), result.registry.skills[9], result.registry.skills[10]]) assert.deepEqual(skill.guide_references, [], skill.id);
-  assert.equal(result.results.find((skill) => skill.id === 'vervideo').files, 8);
+  for (const skill of [...result.registry.skills.slice(1, 8), result.registry.skills[9], result.registry.skills[10], result.registry.skills[11]]) assert.deepEqual(skill.guide_references, [], skill.id);
+  assert.equal(result.results.find((skill) => skill.id === 'vervideo').files, 9);
 });
 
 test('el instalador copia y verifica vervideo sin red ni API key', (t) => {
@@ -31,7 +31,7 @@ test('el instalador copia y verifica vervideo sin red ni API key', (t) => {
     timeout: 30000,
   });
   assert.equal(installed.status, 0, installed.stderr || installed.stdout);
-  assert.match(installed.stdout, /Instalada vervideo 2\.0\.1/);
+  assert.match(installed.stdout, /Instalada vervideo 2\.1\.0/);
   assert.ok(fs.existsSync(path.join(destination, 'vervideo', 'SKILL.md')));
   for (const script of ['common.py', 'completo.py', 'frames.py', 'mini.py', 'report.py', 'transcribe.py']) {
     assert.ok(fs.existsSync(path.join(destination, 'vervideo', 'scripts', script)), script);
@@ -146,7 +146,7 @@ test('el paquete de vervideo es reproducible, autocontenido y no contiene secret
   });
   const first = build();
   assert.equal(first.status, 0, first.stderr || first.stdout);
-  const archive = path.join(destination, 'vervideo-skill-v2.0.1-beta.zip');
+  const archive = path.join(destination, 'vervideo-skill-v2.1.0-beta.zip');
   const firstBytes = fs.readFileSync(archive);
   const second = build();
   assert.equal(second.status, 0, second.stderr || second.stdout);
@@ -158,6 +158,7 @@ test('el paquete de vervideo es reproducible, autocontenido y no contiene secret
   assert.deepEqual(entries, [
     'vervideo/SKILL.md',
     'vervideo/package.json',
+    'vervideo/scripts/antigravity.py',
     'vervideo/scripts/common.py',
     'vervideo/scripts/completo.py',
     'vervideo/scripts/frames.py',
