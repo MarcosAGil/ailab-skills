@@ -207,6 +207,28 @@
         "claude-code",
         "codex"
       ]
+    },
+    {
+      "id": "refinado-ugc",
+      "name": "Refinado UGC",
+      "version": "0.2.0",
+      "channel": "beta",
+      "path": "skills/refinado-ugc",
+      "description": "Posproducción de UGC generado con IA: LUT de cámara real y voz reparada con AILAB.",
+      "minimum_python": "3.9",
+      "self_test": {
+        "command": "python3",
+        "args": [
+          "scripts/refinar.py",
+          "--help"
+        ],
+        "expect": "preparar"
+      },
+      "guide_references": [],
+      "clients": [
+        "claude-code",
+        "codex"
+      ]
     }
   ]
 }

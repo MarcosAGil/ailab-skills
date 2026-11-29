@@ -251,6 +251,31 @@
         "entorno-consistente"
       ],
       "workflow": "Comprueba tu equipo, construye el espacio en Blender y te enseña el visor web, aplica materiales y luz, coloca a los personajes, renderiza cada vista, pide el prompt a Image Prompter y genera con Nano Banana 2.1. Revisa cada imagen con contornos y corrige solo lo que falla. Se detiene antes de cada gasto."
+    },
+    {
+      "id": "refinado-ugc",
+      "category": "Creación",
+      "icon": "workflow",
+      "summary": "Retoca un vídeo UGC ya generado con IA para que parezca grabado de verdad: color de cámara real y voz sin sonido metálico.",
+      "features": [
+        "LUT de cámara real aplicada en tu equipo, sin créditos",
+        "Voz y ambiente separados con SAM Audio y voz limpiada con Voice Isolator",
+        "Cambio de voz opcional con la voz que elijas, avisando de que modifica su personalidad",
+        "El original no se modifica"
+      ],
+      "requirements": [
+        "Plugin de AILAB y créditos para SAM Audio, Voice Isolator y, si lo pides, Voice Changer",
+        "FFmpeg y FFprobe",
+        "Python 3.9 o posterior con numpy y Node.js 18"
+      ],
+      "billing": "La skill es gratuita. Separar el audio y aislar la voz usan tus créditos de AILAB, y el cambio de voz opcional también (modelo caro). AILAB da el precio antes de enviar.",
+      "setup": "Instala antes el plugin de AILAB (ficha AILAB), FFmpeg y numpy, y luego esta skill con el comando de la ficha. Abre una conversación nueva e invoca $refinado-ugc.",
+      "example": "Usa $refinado-ugc con este vídeo UGC: la voz suena metálica y la imagen se ve demasiado contrastada.",
+      "install_ids": [
+        "ailab",
+        "refinado-ugc"
+      ],
+      "workflow": "Aplica la LUT, separa voz y ambiente, comprueba la separación, aísla la voz, te ofrece cambiarla y monta el vídeo final junto al original."
     }
   ]
 }
