@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""vervideo completo: envia el video ENTERO a Gemini 3.6 Flash via OpenRouter
-y devuelve una descripcion ultra detallada, enfocada segun --focus.
+"""vervideo completo: Gemini 4 Hydrogen ve el video ENTERO y devuelve una
+descripcion ultra detallada, enfocada segun --focus. Si esta instalada la CLI
+de Antigravity se delega en ella; si no, se usa OpenRouter.
 
 Uso:
-    python3 completo.py <fuente> --focus <clave> [--focus-detalle "texto"] [output.md]
+    python3 completo.py <fuente> --focus <clave> [--focus-detalle "texto"]
+                        [--motor auto|antigravity|openrouter] [output.md]
 
 <fuente> puede ser una URL (yt-dlp) o una ruta local.
 """
@@ -15,10 +17,13 @@ import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load_api_key, make_workdir, resolve_source, get_duration, http_post_json  # noqa: E402
+import antigravity  # noqa: E402
+from common import load_api_key, new_media_dir, resolve_source, get_duration, http_post_json  # noqa: E402
 
 API_URL_PATH = "/chat/completions"
-MODEL = "google/gemini-3.6-flash"
+MODEL = "google/gemini-4-hydrogen"
+# dolares por millon de tokens de ese modelo en OpenRouter (2026-11-29)
+PRICE_IN, PRICE_OUT = 1.5, 7.5
 
 TARGET_BASE64_MAX = 19_000_000
 RAW_TARGET_BYTES = int(TARGET_BASE64_MAX * 3 / 4)
@@ -125,17 +130,28 @@ def video_to_data_url(path):
     return f"data:{mime};base64,{b64}"
 
 
+def save(out_path, text):
+    with open(out_path, "w") as f:
+        f.write(text)
+    print(f"Guardado en {out_path}", file=sys.stderr)
+
+
 def main():
-    parser = argparse.ArgumentParser(description="Analiza un video completo con Gemini 3.6 Flash via OpenRouter")
+    parser = argparse.ArgumentParser(description="Analiza un video completo con Gemini 4 Hydrogen (Antigravity u OpenRouter)")
     parser.add_argument("source", help="URL o ruta local del video")
     parser.add_argument("--focus", default="general",
                          choices=["estetica", "personajes", "camara", "audio", "general", "otro"])
     parser.add_argument("--focus-detalle", default="", help="Descripcion libre cuando --focus otro")
+    parser.add_argument("--motor", default="auto", choices=["auto", "antigravity", "openrouter"],
+                         help="auto: Antigravity si esta instalado; si no, OpenRouter")
     parser.add_argument("output_path", nargs="?", default=None)
     args = parser.parse_args()
 
-    api_key = load_api_key()
-    workdir = make_workdir()
+    engine = args.motor
+    if engine == "auto":
+        engine = "antigravity" if antigravity.find_agy() else "openrouter"
+    api_key = load_api_key() if engine == "openrouter" else None
+    workdir = new_media_dir()  # descarga y copias: se borran antes de 24 h
     video_path, downloaded = resolve_source(args.source, workdir)
 
     if args.output_path:
@@ -153,10 +169,26 @@ def main():
     else:
         send_path = video_path
 
+    prompt = build_prompt(args.focus, args.focus_detalle)
+
+    if engine == "antigravity":
+        print("Delegando en Antigravity (puede tardar varios minutos)...", file=sys.stderr)
+        try:
+            text, usage = antigravity.analyze(send_path, prompt, workdir)
+        except antigravity.AntigravityError as e:
+            # sin salto automatico a OpenRouter: costaria dinero sin avisar
+            sys.exit(f"{e}\nPara usar OpenRouter (de pago): repite con --motor openrouter")
+        save(out_path, text)
+        print(
+            f"Motor: Antigravity ({antigravity.MODEL}), sin cargo en OpenRouter. "
+            f"Tokens: {usage.get('total_tokens')} (de tu cuota de Antigravity)",
+            file=sys.stderr,
+        )
+        print(out_path)
+        return
+
     print("Codificando video en base64...", file=sys.stderr)
     data_url = video_to_data_url(send_path)
-
-    prompt = build_prompt(args.focus, args.focus_detalle)
 
     payload = {
         "model": MODEL,
@@ -170,10 +202,10 @@ def main():
             }
         ],
         "temperature": 0.2,
-        "max_tokens": 16000,
+        "max_tokens": 32000,
     }
 
-    print("Enviando a Gemini 3.6 Flash via OpenRouter (puede tardar 1-3 min)...", file=sys.stderr)
+    print("Enviando a Gemini 4 Hydrogen via OpenRouter (puede tardar 1-3 min)...", file=sys.stderr)
     body = http_post_json(API_URL_PATH, payload, api_key)
 
     if "error" in body:
@@ -183,12 +215,12 @@ def main():
     usage = body.get("usage", {})
     prompt_tokens = usage.get("prompt_tokens", 0)
     completion_tokens = usage.get("completion_tokens", 0)
-    cost = prompt_tokens * 1.5 / 1e6 + completion_tokens * 7.5 / 1e6
+    cost = prompt_tokens * PRICE_IN / 1e6 + completion_tokens * PRICE_OUT / 1e6
+    if body["choices"][0].get("finish_reason") == "length":
+        print("AVISO: la respuesta se ha cortado por longitud.", file=sys.stderr)
 
-    with open(out_path, "w") as f:
-        f.write(text)
-
-    print(f"Guardado en {out_path}", file=sys.stderr)
+    save(out_path, text)
+    print("Motor: OpenRouter (" + MODEL + ")", file=sys.stderr)
     print(
         f"Tokens: prompt={prompt_tokens} completion={completion_tokens} "
         f"total={usage.get('total_tokens')} (coste aprox ${cost:.4f})",
