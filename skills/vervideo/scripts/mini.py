@@ -15,7 +15,7 @@ import sys
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import load_api_key, check_binaries, make_workdir, resolve_source, get_duration  # noqa: E402
+from common import load_api_key, check_binaries, make_workdir, new_media_dir, resolve_source, get_duration  # noqa: E402
 import frames as frames_mod  # noqa: E402
 import transcribe as transcribe_mod  # noqa: E402
 import report as report_mod  # noqa: E402
@@ -40,7 +40,8 @@ def main():
 
     check_binaries()
     workdir = make_workdir(args.out_dir)
-    video_path, downloaded = resolve_source(args.source, workdir)
+    media_dir = new_media_dir()  # video y audio: se borran antes de 24 h
+    video_path, downloaded = resolve_source(args.source, media_dir)
     duration = get_duration(video_path)
 
     if duration > 600:
@@ -62,7 +63,7 @@ def main():
     transcript = None
     if not args.no_whisper:
         api_key = load_api_key()
-        audio_path = frames_mod.extract_audio(video_path, workdir)
+        audio_path = frames_mod.extract_audio(video_path, media_dir)
         transcript = transcribe_mod.transcribe(audio_path, api_key, language=args.language)
     else:
         print("Transcripcion desactivada (--no-whisper). Solo frames.", file=sys.stderr)
@@ -86,6 +87,7 @@ def main():
 
     result = {
         "workdir": workdir,
+        "media_dir": media_dir,
         "report_path": report_path,
         "duration_s": duration,
         "scene_frames": scene_frames,

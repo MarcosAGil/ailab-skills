@@ -215,15 +215,16 @@
       "requirements": [
         "Python 3.9 o posterior",
         "FFmpeg, FFprobe y yt-dlp",
-        "API key propia de OpenRouter con saldo"
+        "Antigravity con su CLI (agy) para el modo completo, o una API key propia de OpenRouter con saldo",
+        "API key de OpenRouter para la transcripción del modo mini"
       ],
-      "billing": "Se cobra en tu propia cuenta de OpenRouter, no en los créditos de AILAB.",
-      "setup": "Configura personalmente OPENROUTER_API_KEY fuera de la skill, en ~/.config/openrouter/.env, con permisos restringidos. No introduzcas la clave en este chat. Para el instalador del repositorio también necesitas Node.js 18.17 o posterior. En Windows debes tener python3 disponible en el terminal.",
+      "billing": "No usa créditos de AILAB. Con Antigravity, el modo completo consume la cuota de tu plan; con OpenRouter se cobra en tu cuenta. La transcripción del modo mini va siempre por OpenRouter.",
+      "setup": "Para el modo completo basta con tener la CLI de Antigravity (agy) con la sesión iniciada; sin ella, y para transcribir en modo mini, configura personalmente OPENROUTER_API_KEY fuera de la skill, en ~/.config/openrouter/.env, con permisos restringidos. No introduzcas la clave en este chat. Para el instalador del repositorio también necesitas Node.js 18.17 o posterior. En Windows debes tener python3 disponible en el terminal.",
       "example": "Usa $vervideo en modo completo para analizar la cámara, la luz y el sonido de este vídeo. Guarda el informe junto al archivo.",
       "install_ids": [
         "vervideo"
       ],
-      "workflow": "Completo comprime si hace falta y envía el vídeo a OpenRouter para analizarlo. Mini extrae escenas y el hook localmente, transcribe el audio mediante OpenRouter y el agente compone un informe editorial. Solo descarga URLs públicas; no elude accesos privados. No genera vídeos. Los modelos y requisitos vigentes están en el SKILL.md de la versión instalada."
+      "workflow": "Completo comprime si hace falta y delega el vídeo en Antigravity (macOS y Linux) o, si no está, lo envía a OpenRouter. Mini extrae escenas y el hook localmente, transcribe el audio mediante OpenRouter y el agente compone un informe editorial. Las descargas se borran solas antes de 24 horas. Solo descarga URLs públicas; no elude accesos privados. No genera vídeos. Los modelos y requisitos vigentes están en el SKILL.md de la versión instalada."
     },
     {
       "id": "entorno-consistente",

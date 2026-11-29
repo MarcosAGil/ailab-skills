@@ -68,7 +68,7 @@ claude plugin install ailab-v2@ailendra-labs
 | `estilo-spot-comercial` | Estable | Método completo para spots comerciales: arco, 23 cámaras, producto y Seedance 2.5. |
 | `refinar-prompt` | Estable | Auditoría crítica neutra y Modo Reparar posgeneración para Seedance 2.5. |
 | `personaje-consistente` | Beta | Personaje de IA consistente: ficha, hojas de referencia, voz y vídeo negro con AILAB. |
-| `vervideo` | Beta | Análisis completo o editorial de vídeos locales y URLs públicas, con tu clave de OpenRouter. |
+| `vervideo` | Beta | Análisis completo o editorial de vídeos locales y URLs públicas, con Antigravity o tu clave de OpenRouter. |
 | `entorno-consistente` | Beta | Espacio consistente en Blender: cualquier vista, con personajes en posición y pose exactas, con Image Prompter y Nano Banana 2.1 en AILAB. |
 | `refinado-ugc` | Beta | Posproducción de UGC ya generado: color de cámara real y voz sin sonido metálico con AILAB. |
 
@@ -104,7 +104,8 @@ acredita por sí sola disponibilidad en producción.
 
 - Node.js 18.17 o posterior.
 - Para `ailab`: una cuenta de AILAB habilitada y créditos para las operaciones de pago.
-- Para `vervideo`: Python 3.9 o posterior, FFmpeg, FFprobe y yt-dlp, y una API key propia de OpenRouter
+- Para `vervideo`: Python 3.9 o posterior, FFmpeg, FFprobe y yt-dlp. El modo completo usa la CLI de
+  Antigravity si la tienes; sin ella, y para transcribir en modo mini, una API key propia de OpenRouter
   en `~/.config/openrouter/.env` (permisos `600`; nunca dentro de la skill ni en el chat).
 - Para instalar las skills de la comunidad desde el repositorio: Git. Las skills de prompting
   (`estilo-ugc`, `estilo-cinematografico`, `estilo-spot-comercial`, `estilo-amateur-ccd`,

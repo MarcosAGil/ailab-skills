@@ -1,8 +1,9 @@
 ---
 name: vervideo
 description: >
-  Analiza cualquier video (URL publica o archivo local) via OpenRouter, en dos
-  modos. Completo: envia el video entero a Gemini 3.6 Flash para una
+  Analiza cualquier video (URL publica o archivo local) en dos modos.
+  Completo: Gemini 4 Hydrogen ve el video entero (delegando en la CLI de
+  Antigravity si esta instalada; si no, via OpenRouter) para una
   descripcion narrativa exhaustiva (estetica, transcripcion, sonido,
   plano a plano), preguntando antes en que centrarse (estetica, personajes,
   camara, audio o general). Mini: extrae frames por cambio de escena +
@@ -19,8 +20,9 @@ description: >
 # vervideo
 
 Analiza un video (URL de YouTube/TikTok/Instagram/Vimeo/X/etc via yt-dlp, o
-archivo local) a traves de OpenRouter, en dos modos con presupuestos y
-objetivos distintos.
+archivo local) en dos modos con presupuestos y objetivos distintos. El modo
+completo usa Antigravity si esta instalado y, si no, OpenRouter. La
+transcripcion del modo mini va siempre por OpenRouter.
 
 ## Cuando usarla
 
@@ -45,9 +47,22 @@ objetivos distintos.
 ## Paso 0: dependencias y API key
 
 Necesita `ffmpeg`, `ffprobe` y `yt-dlp` en el PATH (ya instalados via
-Homebrew en este equipo) y `OPENROUTER_API_KEY` en
-`~/.config/openrouter/.env`. Antes de ejecutar nada, comprueba si la key
-existe:
+Homebrew en este equipo).
+
+**Motor del modo completo.** Comprueba si esta la CLI de Antigravity:
+
+```bash
+command -v agy || ls ~/.local/bin/agy
+```
+
+Si esta (y el usuario ha iniciado sesion en ella), no hace falta ninguna key
+para el modo completo. Tener solo la app de Antigravity, sin la CLI `agy`, no
+basta. La delegacion esta probada en macOS; en Windows se usa siempre
+OpenRouter.
+
+**Key de OpenRouter.** La necesitan el modo completo sin Antigravity y la
+transcripcion del modo mini, en `~/.config/openrouter/.env`. Solo en esos casos,
+comprueba si existe:
 
 ```bash
 test -f ~/.config/openrouter/.env && grep -q OPENROUTER_API_KEY ~/.config/openrouter/.env && echo OK || echo FALTA
@@ -78,17 +93,17 @@ mensaje.
 
 Si el usuario escribe `/vervideo <fuente>` sin modo, pregunta antes de procesar:
 
-> **Completo:** Gemini 3.6 ve el video entero de una vez. Mejor para
-> descripcion narrativa rica (estetica, plano a plano, sonido). Mas caro,
-> una sola llamada.
+> **Completo:** Gemini 4 Hydrogen ve el video entero de una vez. Mejor para
+> descripcion narrativa rica (estetica, plano a plano, sonido). Con
+> Antigravity gasta cuota de tu plan; con OpenRouter es el modo mas caro.
 > **Mini:** frames por cambio de escena + transcripcion. Mejor para
 > analisis tipo editor (pacing, hook, momentos citables) con reporte
 > estructurado. Mas barato, mas rapido.
 
 `<fuente>` puede ser:
 - Una **URL publica** (YouTube, TikTok, Instagram, Vimeo, X, y "cientos mas"
-  via yt-dlp). Se descarga a un directorio temporal, nunca queda en el
-  repositorio de trabajo. Si el contenido requiere login (Stories privados,
+  via yt-dlp). Se descarga a una carpeta temporal que se borra sola antes de
+  24 horas, nunca queda en el repositorio de trabajo. Si el contenido requiere login (Stories privados,
   video bloqueado por region) fallara: no reintentes en bucle, dile al
   usuario que ese contenido no es accesible sin sesion.
 - Una **ruta local** (`.mp4`, `.mov`, `.mkv`, `.webm`...). No se descarga
@@ -98,9 +113,14 @@ Si el usuario escribe `/vervideo <fuente>` sin modo, pregunta antes de procesar:
 
 ## MODO COMPLETO
 
-Envia el video entero (comprimido si hace falta) a `google/gemini-3.6-flash`
-via OpenRouter en una sola llamada, y Gemini devuelve el analisis narrativo
-completo en Markdown.
+Gemini 4 Hydrogen ve el video entero (comprimido si hace falta) y devuelve el
+analisis narrativo completo en Markdown. Dos motores, con `--motor`:
+
+- `auto` (por defecto): Antigravity si la CLI `agy` esta instalada; si no,
+  OpenRouter.
+- `antigravity`: delega por CLI en `agy` con `gemini-4-hydrogen-high`. Sin
+  cargo en OpenRouter; consume cuota del plan de Antigravity.
+- `openrouter`: `google/gemini-4-hydrogen`, de pago.
 
 ### Paso 1.5: preguntar el enfoque
 
@@ -130,15 +150,27 @@ python3 ~/.claude/skills/vervideo/scripts/completo.py "<fuente>" \
 En Codex, sustituye `~/.claude/skills/` por `~/.codex/skills/`.
 
 El script:
-- Si `<fuente>` es una URL, la descarga con `yt-dlp` a un temporal.
+- Si `<fuente>` es una URL, la descarga con `yt-dlp` a la carpeta temporal.
 - Comprueba el tamano y comprime automaticamente con `ffmpeg` (bitrate segun
   duracion) si no cabe en el limite practico de envio, sin tocar el original.
-- Envia el video en base64 a Gemini 3.6 Flash con el prompt de descripcion
-  ultra detallada, ponderado segun el `--focus` elegido: la seccion elegida
+- Pasa el video a Gemini 4 Hydrogen (por Antigravity, o en base64 por
+  OpenRouter) con el prompt de descripcion ultra detallada, ponderado segun el
+  `--focus` elegido: la seccion elegida
   se pide mas extensa y las demas pueden ser mas breves.
 - Guarda el resultado en Markdown junto al video (o en el directorio actual
   si la fuente era una URL), como `<nombre>.analisis.md`.
-- Imprime en stderr el uso de tokens y el coste aproximado en dolares.
+- Imprime en stderr el motor usado y los tokens; con OpenRouter, tambien el
+  coste aproximado en dolares.
+
+**Si Antigravity falla** (sin sesion, sin cuota, no puede ver el video), el
+script corta. No pasa solo a OpenRouter porque cuesta dinero: cuentaselo al
+usuario y repite con `--motor openrouter` solo si dice que si.
+
+**Si el informe de Antigravity dice que solo ha recibido una transcripcion del
+audio** y no puede describir musica o tono, avisa al usuario antes de entregar:
+ha pasado en pruebas con un clip de voz sola. Ofrece repetirlo o usar
+`--motor openrouter`. Antigravity percibe el audio y la imagen con resolucion
+de alrededor de 1 segundo, y puede contar mal sonidos muy seguidos.
 
 Si ffmpeg no esta instalado o la API devuelve error (clave invalida, sin
 creditos, modelo no disponible), el script corta con el mensaje tal cual:
@@ -151,7 +183,8 @@ esta pasando.
    video, cuantos planos, si tiene voz/musica).
 2. Adjunta o enlaza el archivo completo con la herramienta disponible en el
    cliente; no lo pegues entero en el chat salvo que lo pida.
-3. Menciona el coste aproximado que imprimio el script.
+3. Di que motor se uso y, con OpenRouter, el coste aproximado que imprimio el
+   script.
 
 ---
 
@@ -188,7 +221,8 @@ alguna senal (la pregunta que hizo, un objetivo declarado). Sin intent, el
 script funciona igual pero el TL;DR del reporte queda menos enfocado.
 
 Flags opcionales:
-- `--out-dir DIR`: mantener los archivos de trabajo en un sitio concreto.
+- `--out-dir DIR`: dejar frames y reporte en un sitio concreto. El video
+  descargado y el audio van siempre a la carpeta temporal.
 - `--max-frames N`: bajar el tope de frames (presupuesto mas ajustado).
 - `--resolution W`: ancho del frame en px (default 512; sube a 1024 solo si
   hace falta leer texto en pantalla).
@@ -248,9 +282,9 @@ por eso, dile al usuario que el reporte va sin transcripcion.
 
 ## Notas
 
-- Modelo del modo completo fijado en `google/gemini-3.6-flash` (variable
-  `MODEL` en `completo.py`). Si OpenRouter lo renombra o descontinua, cambia
-  esa linea.
+- Modelos del modo completo: `google/gemini-4-hydrogen` (variable `MODEL` en
+  `completo.py`, con su precio al lado) y `gemini-4-hydrogen-high` (variable
+  `MODEL` en `antigravity.py`; `agy models` lista los disponibles).
 - Modelo de transcripcion fijado en `openai/whisper-large-v3-turbo`
   (variable `MODEL` en `transcribe.py`).
 - Gemini no procesa el video a la resolucion temporal real (24-30fps), lo
@@ -263,22 +297,35 @@ por eso, dile al usuario que el reporte va sin transcripcion.
 
 - Descarga con `yt-dlp` solo contenido publico: no inicia sesion en
   ninguna plataforma, sin cookies ni cuentas.
-- El modo completo manda el video entero (base64) a OpenRouter ->
-  `google/gemini-3.6-flash`.
+- El modo completo manda el video entero a Google a traves de Antigravity o, en
+  base64, a OpenRouter -> `google/gemini-4-hydrogen`.
+- **Antigravity queda limitado a leer ese video.** En modo no interactivo `agy`
+  ejecuta comandos y lee archivos sin preguntar, y un video ajeno puede traer
+  instrucciones escritas o habladas. El script solo le deja leer el video (filtro
+  `PreToolUse`), deniega comandos, escritura, MCP y URLs, y descarta la
+  respuesta si no consta que el filtro actuo. No relajes esas barreras ni uses
+  `--dangerously-skip-permissions`.
+- `agy` guarda una copia del video en `~/.gemini/antigravity-cli/`. El script
+  borra al terminar la conversacion que el mismo ha creado, con esa copia. Si
+  avisa de que no pudo, diselo al usuario.
 - El modo mini NO manda el video entero a ningun sitio: solo manda a
   OpenRouter los frames extraidos (que el agente lee con las herramientas del
   cliente) y el audio
   extraido (a `openai/whisper-large-v3-turbo`, solo si no se usa
   `--no-whisper`).
-- Los archivos de trabajo (video descargado, frames, audio) quedan en un
-  directorio temporal o en `--out-dir`; borralos cuando termines si el usuario
-  no va a hacer preguntas de seguimiento.
+- El video descargado, las copias comprimidas y el audio viven en
+  `/tmp/vervideo-<uid>/` y **se borran solos antes de 24 horas** (un proceso en
+  segundo plano, una purga en cada ejecucion y, ademas, el vaciado de `/tmp` al
+  reiniciar). Los archivos locales del usuario nunca se borran. Los frames y el
+  `report.md` del modo mini no caducan: estan en el directorio de trabajo.
 - La API key vive solo en `~/.config/openrouter/.env` (permisos 600) o en
   la variable de entorno `OPENROUTER_API_KEY`. Nunca se imprime en stdout,
   stderr, ni se escribe en el reporte.
 
 **Scripts:** `scripts/common.py` (utilidades compartidas: API key, descarga
-de fuente, duracion), `scripts/completo.py` (modo completo), `scripts/mini.py`
+de fuente, carpeta temporal con caducidad, duracion), `scripts/completo.py`
+(modo completo), `scripts/antigravity.py` (delegacion en `agy` y filtro de
+seguridad), `scripts/mini.py`
 (orquestador modo mini), `scripts/frames.py` (deteccion de cambio de escena,
 extraccion de frames, hook microscope, extraccion de audio, metricas de
 pacing), `scripts/transcribe.py` (cliente STT de OpenRouter),
