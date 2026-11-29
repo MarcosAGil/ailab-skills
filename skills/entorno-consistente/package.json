@@ -1,6 +1,6 @@
 {
   "name": "entorno-consistente",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "description": "Espacio 100 % consistente con Blender y AILAB: cualquier vista, con personajes en posición y pose exactas."
 }

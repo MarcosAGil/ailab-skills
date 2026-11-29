@@ -54,11 +54,11 @@ Cada rasgo cita su origen. La skill los usa como criterio de análisis (Fase 1) 
 
 ## Cuándo NO usarla
 
-- Auditar un prompt de Seedance 2.5 que ya está bien estructurado, sin importar el estilo: usa `refinar-prompt`.
+- Auditar un prompt de Seedance 2.5 ya estructurado sin cambiar estética, o reparar un vídeo que salió mal tras generar: usa `refinar-prompt`.
 - Convertir un prompt a estética CCD de compacta o a UGC de móvil sin más: `estilo-amateur-ccd` o `estilo-ugc`.
-- Edición conservadora de un vídeo, extensión, blockout, montaje de imágenes o transiciones: Video Prompter con la guía de Seedance 2.5 (`seedance-25-ailendra-labs`).
-- Estilo cinematográfico, comercial o de campaña: otras skills (una skill de dirección cinematográfica de campañas).
-- Otro modelo que no sea Seedance 2.5.
+- Anuncio o spot comercial de producto/marca: `estilo-spot-comercial`.
+- Escena o extensión cinematográfica de ficción: `estilo-cinematografico`.
+- Edición conservadora de un vídeo u otro modelo que no sea Seedance 2.5: el Video Prompter de AILAB.
 - Enviar el prompt a AILAB: lo hace la skill `ailab`, con su propia confirmación de gasto.
 
 ## Inputs requeridos
@@ -92,9 +92,9 @@ Antes de empezar se leen, enteras, las guías que se van a aplicar (la lectura e
 |---|---|---|
 | Estructura, sintaxis y contrato de salida | `references/guia-seedance-2-5.md` (más `references/ejemplos-seedance-2-5.md` para calibrar) | Formato: familias, stages, timestamps, handles, delimitadores, parámetros, QA |
 | Disciplina de referencias | Sección "Disciplina de referencias" de esta maestra, cruzada con la guía de Seedance 2.5 | Cómo se mapean, se jerarquizan y se excluyen las referencias |
-| Reglas de revisión del estilo | la guía de cámara y POV de esta maestra | Reloj, diálogo, reglas anti-fallo, fallos y arreglos, iteración, checklist |
-| Auditoría | Maestra `references/auditoria-refinar-prompt.md` (ejes 1 a 9, detector de ambigüedad, ocupación, tabla de tiempos) y los ejes 10 (estilo) y 11 (calidad) de esta maestra | Cómo se busca lo que falla y cómo se redacta el informe |
-| ADN de cámara | las secciones de cámara y POV de esta maestra, sección "ADN de cámara" de esta maestra | **Todo lo de cámara.** Manda sobre CineLabs, Camera-movement y la tabla de riesgos de `refinar-prompt` cuando chocan |
+| Reglas de revisión del estilo | La guía de cámara y POV de esta maestra | Reloj, diálogo, reglas anti-fallo, fallos y arreglos, iteración, checklist |
+| Auditoría neutra o reparación tras generar | `refinar-prompt` (cuando el usuario pide segunda opinión neutra o reparar un fallo de generación) | Ejes 1 a 9, ocupación, deslices Q1-Q15 y Modo Reparar |
+| ADN de cámara | Las secciones de cámara y POV de esta maestra | **Todo lo de cámara.** Manda sobre CineLabs y Camera-movement cuando chocan |
 | Cámara, luz y espacio | `references/cinelabs.md`, `references/camera-movement.md` | Handheld físico, zoom, geometría (dentro del ADN de cámara) |
 | Actuación y conjunto | `references/actinglabs.md` | Conducta visible, secundarios, reacciones en onda |
 | Capturas de móvil | `references/ugc.md` | Dueño de la cámara, dispositivos, partitura inline si hay diálogo |
@@ -422,7 +422,7 @@ Tabla de comprobación al abrir cada imagen (cotejo de referencias, como en `ref
 
 ## Contrato de formato Seedance 2.5
 
-La guía manda. Aquí está lo que se comprueba y cómo se escribe la salida (detalle completo en `references/auditoria-refinar-prompt.md`, sección "Contrato de formato Seedance 2.5").
+La guía `references/guia-seedance-2-5.md` manda. Aquí está lo que se comprueba y cómo se escribe la salida:
 
 - **Familias.** Se elige exactamente una de las ocho. Lo habitual aquí: simple (una acción y pocas referencias), multi-referencia (varios personajes, props, escenas o medios) o vídeo largo por etapas (dos o más cambios de estado). Con primer fotograma, se añade el rol de `@ImageN` como primer frame.
 - **Stages.** Con dos o más cambios de estado, `[Stage N]` con un único evento principal: `Initial state:` (o `Continue from the previous stage:`), `Primary event:`, `End state:`. El estado final de un stage es el inicial del siguiente.
@@ -435,7 +435,7 @@ La guía manda. Aquí está lo que se comprueba y cómo se escribe la salida (de
 
 ## Catálogo de auditoría
 
-Se usan los **nueve ejes de `refinar-prompt`** tal cual (cámara, enfoque, estética y luz, actuación, acción y física, contexto y geometría, ritmo y tiempo, sincronía con el audio, referencias y formato), con su detector de lenguaje ambiguo, la pasada de continuidad, la ocupación por stage y la tabla de tiempos. Se leen en `references/auditoria-refinar-prompt.md`, no se copian aquí.
+Para una auditoría crítica neutra completa (los nueve ejes, detector de lenguaje ambiguo, pasada de continuidad y ocupación por stage), deriva a `refinar-prompt` antes de generar. En esta skill aplican los **10 rasgos** y las **10 trampas propias** de abajo.
 
 Cuando la entrada es un prompt en prosa o en un formato que no es el de Seedance 2.5, el eje de formato (R7) se reduce a **un único hallazgo global**: "no sigue la arquitectura de Seedance 2.5, se reconstruye en la Fase 3". No se enumera línea a línea.
 
@@ -459,52 +459,24 @@ Se pasa siempre, además de los nueve. Es la formalización de los diez rasgos a
 | V12 I | Concepto no legible en segundos: más de un quiebre de la rutina (objeto anacrónico, personaje fuera de sitio o acción que sorprende), o sin escalada física clara. No se marca la ausencia de un elemento surreal | Se diluye el chiste |
 | V13 B | Reglas de POV del ADN rotas: el dispositivo se ve en plano, el aparato no está declarado, cámara bloqueada o con trípode ("locked-off", "tripod", "gimbal-like"), fisheye en gafas, profundidad de campo corta o autofocus que busca en móvil, o el sujeto que camina y se detiene | El modelo deja de parecer una cámara real en la mano de alguien |
 
-Etiqueta propia de este eje: **ESTILO**, con la frase "Esto no es espontáneo-viral:" y el mecanismo de fallo. Si el mecanismo es una petición explícita del usuario, se marca como AVISO y no como ERROR. Se combina con el resto de etiquetas de `refinar-prompt` (ERROR, PROBABLE, CONTRADICCIÓN, FALTA, DETALLE, RÁPIDO, LENTO, SOBRA) y la misma gravedad (B, I, M).
+Etiqueta propia de este eje: **ESTILO**, con la frase "Esto no es espontáneo-viral:" y el mecanismo de fallo. Si el mecanismo es una petición explícita del usuario, se marca como AVISO y no como ERROR.
 
-### Eje 11. Calidad del prompt (Q)
+### Las 10 trampas propias de espontáneo-viral
 
-Se pasa siempre, además de los nueve ejes y del eje 10. No mira el estilo (eso es el eje 10): mira que el prompt diga lo mismo que las referencias, que la física y que el reloj, y que no contradiga sus propias reglas. Recoge los errores de prompting que más se repitieron en las cuatro escenas de prueba de los caballeros (mitin, calle, acampada y Vespa, 2026-10-27 y 28), tanto en los borradores del Video Prompter como en los prompts propios. Se marca con las etiquetas de `refinar-prompt` (ERROR, CONTRADICCIÓN, FALTA, DETALLE, RÁPIDO, SOBRA) y la misma gravedad (B, I, M).
+Comprobación rápida propia de esta estética (la auditoría neutra profunda en 9 ejes y la reparación post-generación viven en `refinar-prompt`):
 
-**Referencias y modo del modelo**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
+| # | Trampa propia de espontáneo-viral | Cómo se evita |
 |---|---|---|
-| Q1 B | Referencia cuyo **estado** contradice el arco del texto: atril vacío con un orador que habla, público ya aplaudiendo cuando debe escuchar, mesa con folletos cuando se juega a cartas, calle sin el escaparate que se rompe | El modelo copia el estado de la imagen o mezcla las dos versiones. Se escribe `@ImageN defines only [lo que sirve]. Do not use [pose, estado, personas]`; lo que falta se declara como `the only addition` en `[Scene]`; si el elemento que falta es protagonista, se avisa y se recomienda editar la referencia antes de generar |
-| Q2 B | Modo del modelo incompatible con el conjunto de materiales. Caso visto: primer fotograma más hoja de personaje en Seedance 2.5 Lite, donde `i2v` y `ref` no se combinan | Se comprueba con `ailab info <modelo>` (solo lectura, sin gasto) cuando hay primer fotograma más otras referencias. Si no combinan, se entrega la versión principal (`ref`, con el primer fotograma declarado en texto, que puede no coincidir al píxel) y una variante `i2v` con el vestuario descrito en texto, y se dice en una línea. Un modelo que la skill no pueda consultar se declara "no consta" |
-| Q3 I | `Exactly as @ImageN` o `identical framing` mientras se excluye parte de la imagen (la pose del público, las personas) | Contradicción: no se puede copiar todo y excluir algo. Se limita a `same position, height and angle` |
-| Q4 I | Negativa que choca con lo que la referencia contiene: `no banners` con banderas y pancartas en la imagen, `no other text` con carteles legibles | El modelo duda entre la imagen y la regla. Se escribe `no other text or logo than in @ImageN` y se nombra el texto que se conserva |
-| Q5 I | Hoja de personaje con paneles sin cabeza, cuello difuminado o rostros borrosos | Se usa el cuerpo de unos paneles con la cabeza o el yelmo de otros, y se excluye la zona difuminada (`Do not use the blurred areas`). Se declara que todos los paneles son un único diseño |
-| Q6 I | Primer fotograma y hoja de personaje que difieren en un detalle visible (cruz visible en la espalda frente a capa lisa en la vista trasera) | El modelo copia la hoja y pierde el detalle del primer fotograma. Se declara la jerarquía: el primer fotograma manda en el estado inicial y la hoja en todo detalle que el primero no muestra |
-| Q7 I | Cambio de ratio respecto a la referencia o al prompt original (16:9 a 9:16) resuelto cambiando una palabra (`landscape` por `portrait`) | La ventana vertical recorta los lados. Se reescribe qué queda a la izquierda y a la derecha, la orientación del aparato y el encuadre de partida, y se avisa en una línea |
-
-**Cámara, geometría y mirada**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
-|---|---|---|
-| Q8 B | Texto que contradice el presupuesto de lente o el aparato: `autofocus hunts`, `brief focus hunt`, `exposure responds`, `auto-exposure`, `flare`, `soft blurred sliver`, `bokeh`, `shallow depth` en un móvil | Quedan 0 eventos de lente declarados y el texto pide uno. Se sustituye por `focus stays locked`, `exposure stays constant` y un descriptor sin desenfoque (`a sliver of orange tent fabric`) |
-| Q9 B | Cámara que va dentro de un vehículo o que se desplaza con el sujeto sin comprobar la **cobertura**: ángulo máximo que deja ver el parabrisas, pilares y marcos que tapan, velocidad relativa por segundos, qué entra por delante (puente, túnel, sombra) | Prometer `lo adelanta y siempre en cuadro` con un pilar a la izquierda es imposible. Se calcula con números: distancia inicial y final, separación lateral, velocidad relativa por segundos. Si adelantar saca al sujeto del encuadre, se cierra el clip antes de ese punto y se ofrece un segundo clip con cámara lateral. Un puente o un túnel que se alcance cambia la luz: o no se alcanza (se escribe), o se declara |
-| Q10 I | Distancias o escalas que no cuadran con las acciones: `4 m` frente a `dos zancadas`; lanzar desde 1,5 m a un blanco a 3 m | El modelo cumple una cifra y rompe la otra. Una cifra por distancia, escrita una vez, comprobada con zancadas de 1,3 a 1,5 m y con la tabla de tiempos |
-| Q11 I | Lados sin sistema: `left` y `right` sin decir de quién; `his left` con dos personajes iguales; `the Vespa's left side` | Escena invertida. Se escribe `frame-left` y `frame-right` (desde la cámara), y el lado de un personaje con su rol (`Front Knight's left hand`) |
-| Q12 B | `Faces the camera`, `toward the camera` o `looks at` sin destino para personas de la escena | Equivale a mirar a la lente. Se escribe a qué mira cada uno (la mesa, las cartas, el camino) y que el rostro o el yelmo apunta ahí |
-
-**Ritmo, personajes y contenido**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
-|---|---|---|
-| Q13 I | Acciones en serie que pueden ser simultáneas; pausa de silencio o beat vacío dentro de un stage; tres señalamientos o gestos iguales en menos de 3 s | Ocupación por encima de 1,0 (RÁPIDO). Se funden las acciones simultáneas, se quitan los beats vacíos y se deja un gesto por beat |
-| Q14 M | Tiempos internos (`at about 7.50`) fuera del rango del stage, o que no caben en su ocupación | Se comprueban contra el rango y contra la tabla de tiempos. Se corrigen sin preguntar |
-| Q15 I | Personajes con el mismo vestuario (dos caballeros, gemelos, uniformes) | Se funden, se intercambian o aparece un tercero. Posiciones o asientos fijos, rol por nombre en cada frase (sin pronombres sueltos), nunca contiguos si el concepto lo permite, contacto limitado a lo pedido (`only the hands touch`), `never fused, never swap`, recuento exacto |
-| Q16 I | Elementos, sonidos o reacciones que la entrada no trae (policía, sirena, celebración previa, ovación), o sonidos imposibles por la distancia o por lo que hay en medio (un tintineo a 10 m a través de un parabrisas) | Se filtra cada elemento contra la entrada y se quita lo inventado. El sonido a 20 m es sordo y tenue; a través de un cristal, amortiguado o fuera |
-| Q17 I | Objetos pequeños con texto o símbolos (cartas, folletos, pantallas, matrículas, carteles) sin regla de legibilidad, sitio ni cantidad | Se vuelven legibles al azar o se multiplican. Se declara `tiny, unreadable` o `text stays as in @ImageN`, con su sitio y su cantidad |
-
-**Formato y deslices típicos del agente**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
-|---|---|---|
-| Q18 M | Mapa de referencias o primer fotograma escritos antes del primer encabezado; stages sin `\| 0.00-X.X0s`; sin `Initial state`, `Primary event` o `End state`; efectos fuera de `< >` o agrupados; nombres de personaje dentro de `< >`; sin presupuesto de lente | Formato no válido. Se reconstruye en la plantilla sin preguntar. Todo va dentro de los encabezados; solo la frase de cierre queda fuera |
-| Q19 I | La palabra `cut` en cualquier sentido: `no cut`, `no cuts`, `cuts in`, `cut to` | El modelo la lee como un corte. Se sustituye (`moves into the gap`, `Same continuous take.`) |
-
-Los deslices Q8, Q12, Q16, Q18 y Q19 son los que más trae un borrador del Video Prompter: se buscan primero cuando la entrada es un borrador de agente.
+| 1 | Dispositivo visible o sin dueño | Declarar `POV: the camera IS the [device]. The device is never visible in frame.` y quién sostiene el aparato |
+| 2 | Testigo que anticipa o centra perfecto | El operador está a distancia, no sabe qué va a pasar y llega tarde a los encuadres |
+| 3 | Soporte profesional prohibido | Cero trípode, `locked-off`, gimbal robótico, grúa, dron o arco/órbita completa |
+| 4 | Móvil con bokeh o AF que busca | En smartphone siempre `Full depth of field; background sharp. NO autofocus hunting.` (AF hunt y zoom óptico solo con camcorder) |
+| 5 | Sujeto que camina y se detiene a mitad | Declarar `walks forward continuously for the full duration, never stops` |
+| 6 | Todo el mundo reacciona a lo absurdo | Declarar el perímetro de lo inesperado y que nadie reacciona a lo raro salvo quien está afectado de forma práctica |
+| 7 | Uso de la palabra `cut` en el prompt | Prohibida la palabra `cut` en cualquier sentido (incluso `no cuts`); usar `Same continuous take.` y final abierto abrupto |
+| 8 | Cobertura imposible desde vehículo u obstáculo | Comprobar ángulos del parabrisas, pilares, velocidad relativa y sombras antes de prometer que lo sigue en cuadro |
+| 9 | Mirada a cámara sin pedirlo | Declarar destino de cada mirada y `never looks at the camera` (salvo selfie pedido) |
+| 10 | Sonido imposible a esa distancia o tras cristal | Solo sonido plausible captado por el micro del aparato; lo lejano amortiguado, sin música ni narración |
 
 ## Decisiones de dirección
 
@@ -541,7 +513,7 @@ Reglas del flujo:
 - **Sin problemas que valorar:** si no hay bloqueantes ni importantes y las decisiones de dirección se deducen, se dice en una línea y se entrega el prompt con los menores aplicados.
 - **"Decide tú"** sobre un punto: aplica la propuesta de ese punto. Sobre todo: aplica todas las pendientes.
 - **Aceptar con puntos abiertos:** se aplica la propuesta recomendada de cada uno y se listan en `Supuestos`. Si queda un bloqueante abierto, se avisa en la primera línea.
-- **Fallo tras generar:** si el usuario vuelve con un vídeo que ha fallado, se vuelve a la Fase 1 centrada en el síntoma (ver Iteración).
+- **Fallo tras generar:** si el usuario vuelve con un vídeo que ha fallado, derivar a `refinar-prompt` en Modo Reparar (o aplicar el cambio mínimo respetando el ADN del dispositivo).
 
 ### Paso 0. Triaje (antes de leer ninguna guía)
 
@@ -553,12 +525,12 @@ Se hace antes de abrir ningún archivo y no necesita contexto externo. El mismo 
 
    | Si piden | Skill |
    |---|---|
-   | Auditar un prompt de Seedance 2.5 ya estructurado, sin pedir este estilo | `refinar-prompt` |
+   | Auditar un prompt de Seedance 2.5 ya estructurado sin pedir este estilo, o reparar un vídeo fallido | `refinar-prompt` |
    | Estética CCD de compacta | `estilo-amateur-ccd` |
    | UGC de móvil | `estilo-ugc` |
-   | Edición, extensión, storyboard, montaje o transiciones | `seedance-25-ailendra-labs` |
-   | Campaña, moda o lujo cinematográfico | una skill de dirección cinematográfica de campañas |
-   | Otro modelo de vídeo | el Video Prompter de AILAB |
+   | Anuncio o spot comercial de producto/marca | `estilo-spot-comercial` |
+   | Escena de cine o ficción | `estilo-cinematografico` |
+   | Edición conservadora u otro modelo de vídeo | el Video Prompter de AILAB |
    | Guion hablado | una skill de guion |
    | Hooks o ángulos de contenido | una skill de ideación de contenido |
    | Enviar a AILAB | `ailab` |
@@ -602,11 +574,10 @@ Para una idea (A) la columna central es "qué pide el encargo".
 1. Inventario: duración, ratio, dispositivo, quién graba y dónde; personas (principales, secundarias, fondo) con su recuento; props; mapa espacial desde la cámara (qué hay a cada lado y a qué distancia); acciones por stage; cámara (tipo, posición, comportamientos, foco); estética declarada; audio.
 2. Cotejo de referencias (tabla de la disciplina de referencias).
 3. Detector de lenguaje ambiguo, con todos los absolutos ("only", "never", "always", "exactly").
-4. Nueve ejes de `refinar-prompt`, eje 10 (V) y eje 11 (Q), sin saltarse ninguno.
-5. Pasada de continuidad y ocupación por stage, con total (heurística de la tabla de tiempos; la cámara reactiva se estima y se declara).
-6. Segunda pasada de sospecha en los ejes que salgan limpios.
-7. Con una **idea** (A) no hay hallazgos de prompt: se hace una pre-auditoría del encargo (rasgos que faltan, cabe o no cabe en el reloj, posibles choques con el estilo) y salen decisiones de dirección.
-8. Antes de anotar una pregunta, se comprueba si las referencias, el audio o el vídeo ya la responden.
+4. Los 10 rasgos y las **10 trampas propias de espontáneo-viral** (si el usuario pide auditoría crítica completa en 9 ejes o reparar un vídeo ya generado, derivar a `refinar-prompt`).
+5. Pasada de continuidad y ocupación por stage, con total.
+6. Con una **idea** (A) no hay hallazgos de prompt: se hace una pre-auditoría del encargo (rasgos que faltan, cabe o no cabe en el reloj, posibles choques con el estilo) y salen decisiones de dirección.
+7. Antes de anotar una pregunta, se comprueba si las referencias, el audio o el vídeo ya la responden.
 
 **Paso 4. Informe.** Formato fijo:
 
@@ -692,8 +663,8 @@ Con la señal de aceptar:
      - Ninguna palabra `cut` en ningún sentido. La mitigación es `Same continuous take.`
      - Con referencias en conflicto, la jerarquía se dice una vez: quién manda en qué.
      - Un cambio de ratio respecto a la referencia se reescribe entero (Q7), no se cambia una palabra.
-4. **Re-auditoría silenciosa** del prompt nuevo (nueve ejes, ejes 10 y 11, continuidad, ocupación entre 0,5 y 1,0 o justificada) y comparación con la entrada (historia, orden, contenido, cámara, movimiento, diálogo literal e identidades intactos salvo lo decidido). Si algo falla, se corrige antes de entregar.
-5. **Lectura adversaria final.** Se lee el prompt frase a frase como si el modelo solo tuviera esa frase, y se pregunta qué haría con ella. Tres pasadas: estilo y lente (eje 10, Q8, Q19); geometría y reloj (Q9 a Q14); referencias y personajes (Q1 a Q7, Q12, Q15, Q17). Un fallo en cualquiera se corrige antes de entregar.
+4. **Comprobación mecánica obligatoria:** ejecutar `python3 scripts/comprobar_prompt.py <archivo>.txt --style espontaneo --duration N` y corregir hasta 0 errores.
+5. **Lectura adversaria de estilo:** revisar que el prompt cumple las **10 trampas propias de espontáneo-viral** y conserva la historia, orden, contenido, cámara, movimiento, diálogo literal e identidades intactos.
 6. **Entrega** (ver "Output esperado").
 
 ### Análisis de un vídeo de referencia (entrada C)
@@ -799,7 +770,7 @@ Sin traducción del prompt, sin QA visible y sin em dashes. La skill no envía n
 - **Duración que no cabe:** alargar (cambia el coste en AILAB) o recortar acciones sin alargar. Se ofrecen las dos.
 - **Cámara lenta pedida expresamente:** no es LENTO y no es V1, pero se avisa de que choca con el rasgo 3 y se pregunta.
 - **Un solo personaje o sin personas:** se sustituye la dirección de secundarios por la de fondo y objetos en movimiento.
-- **Fallo reportado tras generar:** Fase 1 centrada en el síntoma, matriz de diagnóstico de la guía, cambio mínimo.
+- **Fallo reportado tras generar:** derivar a `refinar-prompt` en Modo Reparar (cambio mínimo respetando el ADN del dispositivo).
 - **Lanzar significa enviarlo a AILAB:** esta skill solo entrega el texto. El envío va por `ailab`.
 - **Pedido fuera del estilo** (cámara cercana al inicio, cámara lenta, reacción colectiva): se avisa en una línea, una sola vez, y se hace si el usuario lo pide explícitamente. Las reglas de estilo generan aviso, no error; las de formato de Seedance 2.5 siguen siendo error.
 - **Referencia cuyo estado contradice el arco** (atril vacío, público ya animado, mesa distinta, falta el elemento que se rompe): Q1. Se usa solo lo que sirve, se excluye el estado, lo que falta se declara como único añadido y se recomienda editar la referencia antes si es protagonista.
@@ -811,38 +782,19 @@ Sin traducción del prompt, sin QA visible y sin em dashes. La skill no envía n
 - **Borrador de un agente que añadió cosas que la idea no pidió:** se comparan con la idea original (Q16) y se quitan o se preguntan, según lo que cambien.
 - **Caso no contemplado:** se dice en una línea y se propone cómo resolverlo. No se improvisan reglas nuevas.
 
-## Verificación
+## Verificación antes de entregar
 
 **Antes del informe**
-- ¿Se han leído enteras las guías aplicables y abierto cada referencia?
-- ¿Cotejo de referencias (con el estado de cada imagen frente al arco, Q1), detector de ambigüedad, nueve ejes, ejes 10 y 11 y segunda pasada en los ejes limpios?
-- ¿Modo del modelo comprobado si hay primer fotograma más otras referencias (Q2)?
-- Con un borrador de agente: ¿pasados primero Q8, Q12, Q16, Q18 y Q19, y comparado con la idea original?
-- ¿Pasada de continuidad y ocupación por stage con total, con la cámara reactiva declarada como estimación?
-- ¿Cada punto con número, etiqueta, ID, cita, mecanismo y propuesta, y ninguno inventado?
+- ¿Se han leído las guías aplicables y abierto cada referencia?
+- ¿Comprobados los 10 rasgos, las 10 trampas propias y el modo del modelo si hay primer fotograma más otras referencias?
 - ¿Decisiones de dirección solo para lo que la entrada no responde?
 
 **Antes de entregar el prompt**
-- ¿Solo se ha cambiado lo decidido, lo pendiente con su propuesta, lo menor y el formato?
-- ¿Formato Seedance 2.5 válido: familia única, stages con estado inicial y final, rejilla `.00/.50`, delimitadores, handles compactos, parámetros fuera del bloque?
-- ¿Contenido, cámara y movimiento de la entrada conservados?
-- ¿Reglas de POV del dispositivo en `[Camera]` (la cámara ES el aparato, nunca visible, aspecto real, audio de micro), la línea de testigo y las reglas del aparato elegido (profundidad de campo y autofocus en móvil, sin ojo de pez en gafas)?
-- ¿Cada stage con encuadre, sensación de lente y un movimiento principal con sus seis piezas, y un encuadre final con WS, MS o MCU?
-- ¿Dueño de la cámara y dispositivo declarados, sin trípode ni movimientos mecánicos o profesionales?
-- ¿Cámara siempre en mano, con movimiento orgánico (llega tarde, no encuadra perfecto, vibración leve), y el presupuesto de eventos de lente declarado?
-- ¿Perímetro del elemento inesperado declarado y sin reacciones a él?
-- ¿Cada referencia con rol, exclusión, jerarquía e instancia única, y seleccionadas por stage?
-- ¿Cada persona con mirada, manos y conducta, y los secundarios con papel y recuento?
-- ¿Ocupación entre 0,5 y 1,0 en todos los stages, o justificada?
-- ¿Final abierto y ninguna palabra "cut" en ningún sentido (`no cut`, `cuts in`, `cut to`)?
-- ¿Presupuesto de lente sin contradicciones en el texto (ni foco que busca, ni exposición que responde, ni desenfoque, ni destello)?
-- ¿Cifras de distancia y tiempo coherentes con las acciones y con la tabla de tiempos, y lados escritos desde la cámara?
-- ¿Cobertura de cámara comprobada (ángulo, obstáculos, velocidad relativa, luz que cambia por delante)?
-- ¿Referencias sin contradicciones con el texto (estado, negativas, ratio, jerarquía entre primer fotograma y hoja)?
-- ¿Personajes iguales distinguidos por posición y rol, sin pronombres sueltos, y nada en el prompt que la entrada no trajera (elementos y sonidos)?
-- ¿Tiempos internos dentro de su stage y todo dentro de los encabezados?
-- ¿Sonido diegético, efectos inline, sin música ni narración salvo petición?
-- ¿Cada regla una vez, sin restos de iteraciones, sin em dashes y con cifras solo de la entrada, de la medición o de las decisiones?
+- ¿Ejecutado `python3 scripts/comprobar_prompt.py <archivo>.txt --style espontaneo --duration N` con 0 errores?
+- ¿Formato Seedance 2.5 válido: familia única, stages con estado inicial y final, rejilla `.00/.50`, delimitadores, handles compactos `@Image1`, parámetros fuera del bloque?
+- ¿Reglas de POV del dispositivo en `[Camera]` (la cámara ES el aparato, nunca visible, aspecto real, audio de micro), la línea de testigo, profundidad de campo fija en móvil y el presupuesto de eventos de lente?
+- ¿Cero palabra `cut` en ningún sentido (`no cut`, `cuts in`, `cut to`) y final abierto abrupto?
+- ¿Cada referencia con rol, exclusión e instancia única, cada persona con mirada/manos/conducta y cada regla una sola vez, sin em dashes?
 - ¿`Cambios` con el número del punto que resuelve cada uno?
 
 ## Anexo A. Banco de pruebas
@@ -866,3 +818,4 @@ Prompts de regresión. Están en `pruebas/` (dos borradores reales del Video Pro
 - Los errores del eje 11 (Q) salen de las cuatro escenas de los caballeros (2026-10-27 y 28). Un error nuevo que aparezca en 2 o más prompts distintos se añade al eje 11 con su arreglo; uno que deje de aparecer en varias generaciones se revisa.
 - Historial de cambios:
   - 1.0.0: primera versión pública para la comunidad de Ailendra Labs.
+  - 1.1.0: añade `scripts/comprobar_prompt.py` (`--style espontaneo`) y `scripts/medir_audio.py`, sustituye las menciones a skills retiradas y centraliza la auditoría neutra y reparación en `refinar-prompt` conservando íntegro el ADN espontáneo-viral.

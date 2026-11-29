@@ -1,0 +1,22 @@
+[Generation Goal]
+A cinematic masterpiece in 8K, 16:9, 24fps: a detective waits in a rainy alley at night and a stranger hands him an envelope.
+
+[Characters]
+The detective is @Image 1. The stranger looks like a famous actor. The detective is nervous and sad.
+
+[Scene]
+A dark alley with fog and volumetric god rays. A softbox lights the detective's face.
+
+[Camera]
+85mm. Handheld shake. The camera orbits, pushes in and cranes up.
+
+[Stage 1]
+0.00s: the detective lights a cigarette. 0.30s: he looks up. 1.20s: rain intensifies. 2.70s: the stranger arrives.
+
+[Stage 2 | 3.00–7.00s]
+The stranger says "Esto es lo que buscabas, y no me preguntes de dónde lo he sacado porque no te lo voy a decir nunca jamás." The detective is shocked.
+
+[Shot 3 | 7.00-9.20s]
+Hard cut. Close-up of the envelope.
+
+Negative prompt: no blur, no distortion, no extra fingers, no bad anatomy, no watermark, no text, no low quality, no noise, no artifacts, no deformed hands, no ugly faces.

@@ -9,7 +9,7 @@ Resto    = sala + hojas de personaje + objetos → cómo es cada persona y qué 
 
 ## Qué pedirle al usuario
 
-1. **Hojas de cada personaje:** cara (varias expresiones/ángulos) y cuerpo entero con el outfit (frente, perfil, espalda). Si no las tiene, se hacen antes (skill `personaje-consistente` o AILAB).
+1. **Hojas de cada personaje:** la skill acepta directamente el formato estándar de `personaje-consistente`: su `LEEME.md`, `hojas-y-voz/Image1_cara-3x3.png` (cara en 9 ángulos), `hojas-y-voz/Image2_<outfit>_3paneles.png` (frente recortado bajo la barbilla, espalda y primer plano con accesorios) y `Escala_<objeto>.png` para objetos. Si vienen de fuera, también admite hojas clásicas de cuerpo entero (frente, perfil, espalda). Si no existen, se hacen antes con `personaje-consistente` o AILAB.
 2. **Objetos que lleva o usa** (cascos, móvil, periódico, bolsa) en una hoja de producto con vistas.
 3. **Pose:** descrita ("sentado con la pierna derecha cruzada, leyendo") o con una foto de referencia (se usa solo la pose).
 4. **Dónde está cada uno** y qué plano quiere. Si no lo sabe, propón la posición más natural y enséñala.

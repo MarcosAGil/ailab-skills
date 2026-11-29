@@ -1,21 +1,30 @@
 ---
 name: refinar-prompt
-description: "Skill oficial de la comunidad de Ailendra Labs: sirve para cualquier uso de Seedance 2.5 y rinde mucho mejor con AILAB. Audita con ojo crítico un prompt estructurado de Seedance 2.5 con todas sus referencias (imágenes, vídeo, audio): ambigüedades, detalles que faltan, movimientos de cámara que van a fallar, contradicciones, geometría imposible y stages demasiado rápidos o lentos. Cita el prompt, propone una solución por punto y solo devuelve el prompt refinado cuando el usuario dice que lo quiere lanzar. Úsala cuando pasen un prompt de Seedance 2.5 y pidan refinarlo, revisarlo o saber por qué sale mal. No escribe guiones ni crea prompts desde una idea. No convierte la estética a CCD o UGC (estilo-amateur-ccd, estilo-ugc). No envía nada a AILAB."
+description: "Skill oficial de la comunidad de Ailendra Labs: sirve para cualquier uso de Seedance 2.5 y rinde mucho mejor con AILAB. Centraliza la auditoría crítica previa y la reparación post-generación de prompts de Seedance 2.5 (cualquier estética: cine, spot comercial, UGC, compacta CCD o espontáneo-viral). En Modo Auditar revisa el prompt con sus referencias (imágenes, vídeo, audio): ambigüedades, detalles que faltan, movimientos de cámara de riesgo, contradicciones, geometría imposible, deslices de borradores de IA y stages demasiado rápidos o lentos. En Modo Reparar corrige un fallo visto tras generar aplicando el cambio mínimo y respetando la estética original. Úsala cuando pasen un prompt para revisarlo, refinarlo, auditarlo o arreglar un vídeo que salió mal. No escribe guiones ni crea prompts desde cero (usa estilo-ugc, estilo-cinematografico, estilo-spot-comercial, estilo-amateur-ccd o estilo-espontaneo-viral) y no envía nada a AILAB."
 ---
 
-# Refinar prompt (auditoría crítica)
+# Refinar prompt (auditoría crítica y reparación)
 
-> **Skill oficial de la comunidad de Ailendra Labs.** Funciona para cualquier caso de uso de vídeo con IA, y funciona mucho mejor con AILAB: su formato de salida y sus comprobaciones están calibrados para Seedance 2.5 en AILAB, donde además puedes generar con la skill `ailab`. Es autocontenida: todo lo que necesita está dentro de su carpeta.
+> **Skill oficial de la comunidad de Ailendra Labs.** Versión 1.1.0. Funciona para cualquier caso de uso de vídeo con IA, y funciona mucho mejor con AILAB: su formato de salida y sus comprobaciones están calibrados para Seedance 2.5 en AILAB, donde además puedes generar con la skill `ailab`. Es autocontenida: todo lo que necesita está dentro de su carpeta.
 
 ## Lectura
 
-Lee primero la maestra, entera: `references/maestra.md`. Las guías que necesita están en `references/`: `guia-seedance-2-5.md` (autoridad de formato), `ejemplos-seedance-2-5.md`, `actinglabs.md`, `camera-movement.md` y `cinelabs.md`.
+Lee primero la maestra, entera: `references/maestra.md`. Las guías y herramientas que usa están dentro de su propia carpeta:
 
-Sigue su flujo de tres fases: auditoría (cotejo de referencias, nueve ejes, informe con una propuesta por hallazgo), valoración (bloqueantes con preguntas, el resto por número, registro de decisiones y re-auditoría tras cada respuesta) y lanzamiento (solo cuando el usuario dice que lo quiere lanzar: prompt refinado con lo decidido). Si la auditoría no encuentra bloqueantes ni importantes, entrega el prompt directamente. Entrega solo lo que define "Output esperado" en cada fase.
+- `references/guia-seedance-2-5.md` (autoridad de formato)
+- `references/deslices-borrador-ia.md` (deslices Q1 a Q15 de borradores de IA y referencias)
+- `references/reparacion.md` (protocolo de cambio mínimo y síntomas post-generación)
+- `references/ejemplos-seedance-2-5.md`, `references/actinglabs.md`, `references/camera-movement.md` y `references/cinelabs.md`
+- `scripts/comprobar_prompt.py` (comprobación mecánica con `--style neutro|cine|spot|ugc|ccd|espontaneo`) y `scripts/medir_audio.py`
 
-Se usa como segunda opinión sobre un prompt ya escrito, también después de aplicar un estilo (`estilo-espontaneo-viral`, `estilo-amateur-ccd`, `estilo-ugc`): en ese caso respeta la estética y la cámara del estilo y revisa solo contradicciones, ritmo, geometría y referencias.
+## Dos modos de trabajo
 
-Todas las rutas `references/...` y `pruebas/...` son relativas a la carpeta de esta skill (el "Base directory" que indica tu agente al cargarla). No hace falta ningún otro archivo.
+1. **Modo Auditar (antes de generar):** si hay terminal, ejecuta primero `python3 scripts/comprobar_prompt.py <archivo>.txt --style <estetica_detectada>` y sigue el flujo de tres fases de la maestra (auditoría con 9 ejes + `references/deslices-borrador-ia.md`, valoración y lanzamiento solo cuando el usuario dice que lo quiere lanzar).
+2. **Modo Reparar (después de generar):** cuando el usuario trae un vídeo o generación que ha fallado, lee `references/reparacion.md`, diagnostica el síntoma y su causa en el prompt, aplica el cambio mínimo respetando la estética original, pasa `scripts/comprobar_prompt.py` y entrega el prompt completo con la línea `Cambio:`.
+
+Se usa como segunda opinión neutra sobre cualquier prompt estructurado, también después de aplicar un estilo (`estilo-cinematografico`, `estilo-spot-comercial`, `estilo-ugc`, `estilo-amateur-ccd`, `estilo-espontaneo-viral`): respeta siempre la estética del prompt y nunca la convierte a otra.
+
+Todas las rutas `references/...`, `scripts/...` y `pruebas/...` son relativas a la carpeta de esta skill (el "Base directory" que indica tu agente al cargarla). No hace falta ningún otro archivo.
 
 Si tu agente no tiene herramienta de preguntas interactivas (por ejemplo `AskUserQuestion`), escribe las preguntas numeradas con opciones A, B y C y la recomendada marcada.
 

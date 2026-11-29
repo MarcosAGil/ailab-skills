@@ -1,10 +1,10 @@
 <p align="center"><img src="assets/AILL.png" alt="Ailendra Labs" width="120"></p>
 
-# Estilo amateur CCD de los 2000 (refinar prompt)
+# Estilo amateur CCD de los 2000
 
-**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.0.0.
+**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.1.0.
 
-Lleva un prompt de vídeo ya hecho a la estética amateur de compacta digital CCD de los 2000: operador humano con reflejos limitados, cámara en mano que bota y llega tarde, autofoco y exposición contados, piel con poros, grano, luz de cámara constante y dirección total de cada persona. Entrega el prompt en formato Seedance 2.5, listo para pegar en AILAB.
+Crea desde una idea o lleva un prompt de vídeo a la estética amateur de compacta digital CCD de los 2000: operador humano con reflejos limitados, cámara en mano que bota y llega tarde, autofoco y exposición contados, piel con poros, grano, luz de cámara constante y dirección total de cada persona. Entrega el prompt en formato Seedance 2.5 validado por `scripts/comprobar_prompt.py`.
 
 ## Funciona con cualquier caso de uso, mejor con AILAB
 
@@ -40,12 +40,15 @@ Sube `estilo-amateur-ccd.zip` en la sección de Skills de los ajustes. El zip co
 estilo-amateur-ccd/
 ├── SKILL.md
 ├── README.md
+├── package.json
 ├── assets/AILL.png
+├── scripts/
+│   ├── comprobar_prompt.py    comprobación mecánica (--style ccd)
+│   └── medir_audio.py         medición de audio en local
 └── references/
-    ├── maestra.md           procedimiento, plantilla, comprobaciones de calidad y ejemplos
+    ├── maestra.md             procedimiento, trampas CCD, frases y ejemplos
     ├── guia-seedance-2-5.md
     ├── ejemplos-seedance-2-5.md
-    ├── auditoria-refinar-prompt.md
     ├── cinelabs.md
     ├── camera-movement.md
     └── actinglabs.md
@@ -53,7 +56,7 @@ estilo-amateur-ccd/
 
 ## Lo que no hace
 
-No crea prompts desde una idea suelta, no sirve para ediciones conservadoras, Genjutsu ni motion graphics, y no envía nada a AILAB.
+No sirve para ediciones conservadoras, Genjutsu ni motion graphics, y no envía nada a AILAB. Para auditoría neutra profunda o reparar un vídeo tras generar, deriva a `refinar-prompt`.
 
 ## Idioma
 

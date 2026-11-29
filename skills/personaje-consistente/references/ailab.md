@@ -6,15 +6,21 @@ Niveles de confianza: **[D]** documentado, **[C]** comprobado, **[H]** decisión
 
 ## 1. Localizar y comprobar la conexión
 
-`ailab` se instala como plugin, no como skill suelta. Para localizar el script (la última ruta que exista es la que vale):
+`ailab` se instala como plugin (o como skill local). Para localizar el script (con prioridad por `$AILAB_SKILL` y la última versión instalada):
 
 ```bash
 A=""
-for f in ~/.claude/skills/ailab/scripts/ailab.mjs \
-         ~/.claude/plugins/marketplaces/ailendra-labs/skills/ailab/scripts/ailab.mjs \
-         ~/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab/scripts/ailab.mjs; do
-  [ -f "$f" ] && A="$f"
-done
+if [ -n "${AILAB_SKILL:-}" ] && [ -f "$AILAB_SKILL/scripts/ailab.mjs" ]; then
+  A="$AILAB_SKILL/scripts/ailab.mjs"
+else
+  for f in \
+    "$(ls -1 "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab/scripts/ailab.mjs 2>/dev/null | sort -V | tail -1)" \
+    "$HOME/.claude/plugins/marketplaces/ailendra-labs/skills/ailab/scripts/ailab.mjs" \
+    "$HOME/.claude/skills/ailab/scripts/ailab.mjs" \
+    "$HOME/.codex/skills/ailab/scripts/ailab.mjs"; do
+    [ -n "$f" ] && [ -f "$f" ] && { A="$f"; break; }
+  done
+fi
 [ -n "$A" ] && echo "ailab: $A" || echo "ailab: NO instalada"
 ```
 

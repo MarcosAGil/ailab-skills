@@ -62,17 +62,16 @@ claude plugin install ailab-v2@ailendra-labs
 |---|---|---|
 | `ailab` | Beta (plugin) | Playground, modelos generativos y asistentes de AILAB. |
 | `estilo-espontaneo-viral` | Estable | Prompts de Seedance 2.5 con estética espontánea grabada a mano. |
-| `estilo-amateur-ccd` | Estable | Prompts de Seedance 2.5 con estética de compacta CCD de los 2000. |
-| `estilo-ugc` | Estable | Auditor de realismo para prompts de vídeo UGC grabados con móvil. |
-| `refinar-prompt` | Estable | Auditoría crítica de prompts de Seedance 2.5 y sus referencias. |
+| `estilo-amateur-ccd` | Estable | Prompts de Seedance 2.5 con estética de compacta CCD de los 2000 (crea y refina). |
+| `estilo-ugc` | Estable | Prompts de vídeo UGC grabados con móvil realista (11 formatos). |
+| `estilo-cinematografico` | Estable | Dirección de cine para Seedance 2.5: óptica, luz, física, actuación y looks L1-L8. |
+| `estilo-spot-comercial` | Estable | Método completo para spots comerciales: arco, 23 cámaras, producto y Seedance 2.5. |
+| `refinar-prompt` | Estable | Auditoría crítica neutra y Modo Reparar posgeneración para Seedance 2.5. |
 | `personaje-consistente` | Beta | Personaje de IA consistente: ficha, hojas de referencia, voz y vídeo negro con AILAB. |
 | `vervideo` | Beta | Análisis completo o editorial de vídeos locales y URLs públicas, con tu clave de OpenRouter. |
 | `entorno-consistente` | Beta | Espacio consistente en Blender: cualquier vista, con personajes en posición y pose exactas, con Image Prompter y Nano Banana 2.1 en AILAB. |
 
-Las cinco skills de la comunidad son autocontenidas y sirven con cualquier plataforma que use
-Seedance 2.5; con AILAB rinden mejor. Solo `personaje-consistente` genera (con tus créditos y tu
-aprobación en cada fase). `entorno-consistente` construye el espacio en Blender y genera sus
-vistas con AILAB, también con tus créditos y tu aprobación.
+Las ocho skills de la comunidad son **100 % independientes y autocontenidas**, no dependen unas de otras ni rompen al actualizarse por separado, y sirven con cualquier plataforma que use Seedance 2.5 (con AILAB rinden mejor). `personaje-consistente` genera hojas y voces con tus créditos y tu aprobación en cada fase; `entorno-consistente` construye el espacio en Blender y genera sus vistas con AILAB, también con tus créditos y tu aprobación.
 
 El índice legible por máquinas está en [`registry.json`](registry.json). Cada skill
 es independiente y vive dentro de `skills/<id>/`.
@@ -103,8 +102,10 @@ acredita por sí sola disponibilidad en producción.
 - Para `ailab`: una cuenta de AILAB habilitada y créditos para las operaciones de pago.
 - Para `vervideo`: Python 3.9 o posterior, FFmpeg, FFprobe y yt-dlp, y una API key propia de OpenRouter
   en `~/.config/openrouter/.env` (permisos `600`; nunca dentro de la skill ni en el chat).
-- Para instalar las skills de la comunidad desde el repositorio: Git. `estilo-ugc` usa Python 3 para
-  sus scripts de comprobación (opcional); `personaje-consistente`, FFmpeg y FFprobe (opcional).
+- Para instalar las skills de la comunidad desde el repositorio: Git. Las skills de prompting
+  (`estilo-ugc`, `estilo-cinematografico`, `estilo-spot-comercial`, `estilo-amateur-ccd`,
+  `estilo-espontaneo-viral` y `refinar-prompt`) usan Python 3 para sus scripts locales de
+  comprobación y medición de audio (opcional); `personaje-consistente`, FFmpeg y FFprobe (opcional).
 - Para `entorno-consistente`: Blender 4.2 o posterior, el MCP de Blender (`uvx mcp-for-blender`),
   Python 3.9 o posterior con Pillow y el plugin de AILAB; FFmpeg opcional.
 

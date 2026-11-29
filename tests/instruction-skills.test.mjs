@@ -8,8 +8,8 @@ import {fileURLToPath} from 'node:url';
 import {validateInstructionFiles} from '../tools/validate.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 // Skills oficiales de la comunidad de Ailendra Labs que solo son instrucciones (sin ejecutables).
-const INSTRUCTION_SKILLS=['estilo-espontaneo-viral','estilo-amateur-ccd','refinar-prompt','personaje-consistente'];
-const COMMUNITY=[...INSTRUCTION_SKILLS,'estilo-ugc','entorno-consistente'];
+const INSTRUCTION_SKILLS=['personaje-consistente'];
+const COMMUNITY=[...INSTRUCTION_SKILLS,'estilo-espontaneo-viral','estilo-amateur-ccd','estilo-ugc','estilo-cinematografico','estilo-spot-comercial','refinar-prompt','entorno-consistente'];
 const walk=(dir,base=dir)=>fs.readdirSync(dir).flatMap(name=>{const p=path.join(dir,name);return fs.statSync(p).isDirectory()?walk(p,base):[path.relative(base,p)];});
 test('las skills de instrucciones se instalan completas, sin ejecutables ni claves',t=>{
   const dir=fs.mkdtempSync(path.join(os.tmpdir(),'community-install-'));
@@ -30,7 +30,7 @@ test('las skills de la comunidad se declaran oficiales, llevan el logo y no tien
     assert.match(skill,new RegExp('^---\\nname: '+id+'\\n'));
     assert.match(skill,/Skill oficial de la comunidad de Ailendra Labs/);
     assert.ok(fs.existsSync(path.join(root,'skills',id,'assets','AILL.png')),id+': logo');
-    for(const file of walk(path.join(root,'skills',id)).filter(f=>/\.(md|txt|json|py)$/.test(f))){
+    for(const file of walk(path.join(root,'skills',id)).filter(f=>/\.(md|txt|json|py|sh)$/.test(f))){
       const text=fs.readFileSync(path.join(root,'skills',id,file),'utf8');
       assert.doesNotMatch(text,/\/Users\/|marcosa/,id+'/'+file);
       assert.equal(text.includes(String.fromCharCode(0x2014)),false,id+'/'+file);

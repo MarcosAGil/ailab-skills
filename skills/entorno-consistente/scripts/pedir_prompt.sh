@@ -15,7 +15,20 @@
 set -u
 [ $# -lt 3 ] && { sed -n 2,14p "$0"; exit 2; }
 BRIEF="$1"; DIR="$2"; shift 2
-S="${AILAB_SKILL:-$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)}"
+S=""
+if [ -n "${AILAB_SKILL:-}" ] && [ -f "$AILAB_SKILL/scripts/ailab.mjs" ]; then
+  S="$AILAB_SKILL"
+else
+  for cand in \
+    "$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)" \
+    "$HOME/.claude/plugins/marketplaces/ailendra-labs/skills/ailab" \
+    "$(cd "$(dirname "$0")/../../../Utilidades/ailab" 2>/dev/null && pwd)" \
+    "$(cd "$(dirname "$0")/../../ailab" 2>/dev/null && pwd)" \
+    "$HOME/.claude/skills/ailab" \
+    "$HOME/.codex/skills/ailab"; do
+    [ -n "$cand" ] && [ -f "$cand/scripts/ailab.mjs" ] && { S="$cand"; break; }
+  done
+fi
 [ -z "$S" ] && { echo "No encuentro la skill AILAB"; exit 1; }
 CLI="node $S/scripts/ailab.mjs"
 mkdir -p "$DIR"

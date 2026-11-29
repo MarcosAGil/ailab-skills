@@ -1,10 +1,10 @@
-# Estilo amateur CCD de los 2000 (refinar prompt)
+# Estilo amateur CCD de los 2000
 
 ## Propósito
 
-Coge un prompt de vídeo que ya existe y lo lleva a la dirección estética de Ailendra Labs: cámara orgánica y amateur de compacta digital CCD de los 2000, que bota, llega tarde y no es perfecta, con dirección total de cada persona en plano. No crea prompts de cero: refina, completa y corrige hasta el nivel de detalle máximo, y lo entrega en el formato de Seedance 2.5 listo para pegar en AILAB.
+Crea desde una idea o toma un prompt de vídeo existente y lo lleva a la dirección estética de Ailendra Labs: cámara orgánica y amateur de compacta digital CCD de los 2000, que bota, llega tarde y no es perfecta, con dirección total de cada persona en plano. Lo entrega en el formato de Seedance 2.5 listo para pegar en AILAB y validado por `scripts/comprobar_prompt.py`.
 
-**Objetivo de calidad.** El prompt entregado debe ser el mejor posible dentro del estilo: sin ambigüedades que el modelo tenga que adivinar, sin contradicciones entre el texto, las referencias, la física y el reloj, y sin los errores de prompting que más se repiten (sección "Comprobaciones de calidad").
+**Objetivo de calidad.** El prompt entregado debe conservar íntegro el núcleo estético CCD y cumplir la sintaxis de Seedance 2.5 sin contradicciones. Para auditoría crítica neutra profunda o reparar un fallo tras generar, se deriva a `refinar-prompt`.
 
 ### Núcleo del estilo (no se toca)
 
@@ -21,21 +21,21 @@ Las mejoras de la vuelta del 2026-10-28 tocan solo la **precisión del prompt** 
 
 ## Cuándo usarla
 
-- El usuario pasa un prompt de vídeo y pide refinarlo, "pasarlo a CCD", "estética 2000", "cámara amateur", "cámara orgánica", "que parezca grabado con una cámara vieja" o "déjalo al nivel de los ejemplos".
-- El usuario pasa un prompt que ya está en esta estética y pide pulirlo, corregir un fallo visto en la generación o subir el nivel de detalle.
-- Un prompt generado por el Video Prompter o por `seedance-25-ailendra-labs` tiene que salir con esta estética.
+- El usuario pasa una idea o un prompt de vídeo y pide crearlo o refinarlo en "estética 2000", "cámara amateur", "cámara orgánica", "compacta CCD" o "que parezca grabado con una cámara vieja".
+- El usuario pasa un prompt que ya está en esta estética y pide pulirlo o subir el nivel de detalle.
+- Un prompt o borrador generado por el Video Prompter de AILAB tiene que salir con esta estética.
 
 ## Cuándo NO usarla
 
-- No hay prompt de partida, solo una idea: primero se crea el prompt (Video Prompter o `seedance-25-ailendra-labs`) y después se refina aquí.
+- Auditoría neutra sin cambiar la estética o reparación de un vídeo fallido tras generar: usa `refinar-prompt`.
 - Ediciones conservadoras de un vídeo existente (formato `[Edit Goal]`, sustitución de presentador o voz), extensiones y Person Swap / Object Swap de Genjutsu: tienen plantillas bloqueadas propias.
-- Motion graphics, animación, producto en estudio sin cámara humana, o piezas que piden explícitamente cámara cinematográfica pulida.
+- Motion graphics, animación, producto en estudio sin cámara humana, o piezas que piden explícitamente cámara cinematográfica pulida (`estilo-cinematografico`, `estilo-spot-comercial`), UGC de móvil (`estilo-ugc`) o testigo espontáneo (`estilo-espontaneo-viral`).
 
 ## Inputs requeridos
 
-- El prompt a refinar (obligatorio).
+- Una idea escrita o el prompt a refinar (obligatorio).
 - La lista de assets adjuntos con su tipo y orden, si el prompt no la deja clara.
-- Si hay audio exacto: la transcripción y, si es posible, los tiempos de cada frase. Si el usuario adjunta el archivo de audio, se mide y se transcribe en local (ver "MCPs y tools").
+- Si hay audio exacto: la transcripción y, si es posible, los tiempos de cada frase. Si el usuario adjunta el archivo de audio, se mide y se transcribe en local (`python3 scripts/medir_audio.py`).
 - Opcional: fallos vistos en generaciones anteriores del mismo prompt (se convierten en bloqueos reforzados).
 
 ## MCPs y tools necesarios
@@ -130,14 +130,13 @@ Extrae en silencio este inventario:
 Después marca cuatro listas:
 
 - **Huecos:** todo lo que el modelo tendría que adivinar (quién filma, dónde mira cada uno, qué hace el que no habla, qué mano sostiene cada cosa, cómo aterriza cada movimiento, qué fragmento dispara cada gesto, cuántos eventos de lente, cómo suena, cómo acaba).
-- **Contradicciones con la estética:** gimbal, dolly, dron, órbita, slider, zoom, slow motion, speed ramp, grade cinematográfico, bokeh de retrato, música, SFX de diseño, piel perfecta.
+- **Contradicciones con la estética:** gimbal, dolly, dron, órbita, slider, zoom, slow motion, speed ramp, grade cinematográfico, bokeh de retrato, música, SFX de diseño, piel perfecta, teléfono móvil usado como cámara.
 - **Errores de formato Seedance 2.5:** diálogo entre comillas, idioma sin declarar, hablante sin asignar, SFX agrupados al final, handles con espacios, alias sin `@`, timestamps fuera de la rejilla, ratio que choca con el primer frame.
 - **Contaminación:** restos de iteraciones ("than before", "again", "same as before"), números de escena, @tags o personajes que no aparecen, nombres de archivo.
-- **Contradicciones internas:** timeline que no encaja con el audio real, movimientos de cámara imposibles ("tracks backward" mientras el sujeto se aleja), acciones que contradicen el primer frame.
-- **Errores de calidad (Q):** se pasan las comprobaciones Q1 a Q20 (sección "Comprobaciones de calidad") contra el input y contra cada referencia. Con un borrador del Video Prompter o de otro agente (lo habitual), primero Q11 (mirada), Q15 (vocabulario que contradice lo que el movimiento "no es"), Q17 (elementos y sonidos inventados), Q19 (formato) y Q20 (la palabra "cut"), y se compara el borrador con la idea original del usuario: lo que el borrador añadió y la idea no pidió se marca.
-- **Ambigüedad y absolutos:** se pasa el detector de lenguaje ambiguo de `refinar-prompt` (adjetivos sin conducta, verbos sin trayecto, alternativas, rangos, cuantificadores vagos, velocidad sin duración, modales, referencias implícitas, restos de iteración) y cada absoluto ("only", "never", "always", "exactly", "whole") se comprueba contra el resto del prompt (Q14).
+- **Contradicciones internas:** timeline que no encaja con el audio real, movimientos de cámara imposibles, acciones que contradicen el primer frame.
+- **Las 10 trampas propias de estética CCD:** comprobar la tabla al final de la sección "Paso 13" (si el usuario pide auditoría crítica completa en 9 ejes o reparar un vídeo ya generado, derivar a `refinar-prompt`).
 
-Antes de escribir, una **prueba de física y reloj**, en silencio: distancias con zancadas de 1,3 a 1,5 m (Q9); cobertura de la cámara, o sea qué puede mantener en cuadro el operador desde donde está y a la velocidad a la que se mueve el sujeto (Q8); lados desde la cámara (Q10); tiempo de cada stage con la tabla de tiempos de `refinar-prompt` (Q12, Paso 2); y qué sonidos llegarían de verdad al micro de la compacta a esa distancia (Q17). Si algo no cuadra, se corrige con lo mínimo y se lista en "Supuestos".
+Antes de escribir, una **prueba rápida de física y reloj**, en silencio: distancias con zancadas de 1,3 a 1,5 m; cobertura real de lo que el operador puede filmar desde donde está; lados desde la cámara (`frame-left`/`frame-right`); duración holgada por stage y sonidos plausibles para el micro de la compacta. Si algo no cuadra, se corrige con lo mínimo y se lista en "Supuestos".
 
 **Preguntar solo si:** hay audio exacto sin transcripción ni archivo que se pueda medir, o hay audio exacto con varias personas y no se sabe quién dice cada línea. Todo lo demás se decide y, si es material, se lista en "Supuestos" al entregar.
 
@@ -407,56 +406,30 @@ Everything is the compact camera's built-in microphone as captured, raw and unpr
   10. Cualquier fallo que el usuario haya visto en una generación anterior de ese prompt.
 - Los fallos críticos pueden marcarse con `★ ... ★` o MAYÚSCULAS, como mucho dos por prompt.
 
-### Paso 13. Ensamblar y revisar
+### Paso 13. Ensamblar, comprobar y entregar
 
-Rellena la plantilla de salida, pasa la verificación y haz antes de entregar una **lectura adversaria final**: se lee el prompt frase a frase como si el modelo solo tuviera esa frase, y se pregunta qué haría con ella. Tres pasadas:
+Rellena la plantilla de salida y ejecuta antes de entregar el comprobador mecánico local:
 
-1. **Estilo y lente:** el aparato es la compacta, ningún movimiento prohibido, presupuesto de lente igual a los eventos descritos (Q13), vocabulario coherente con lo que cada movimiento "no es" (Q15), `cut` solo en sus dos usos (Q20).
-2. **Geometría y reloj:** cobertura de la cámara (Q8), distancias y zancadas (Q9), lados desde la cámara (Q10), ocupación de cada stage (Q12), absolutos sin contradicciones (Q14).
-3. **Referencias y personas:** estado de cada imagen frente al arco (Q1), modo del modelo (Q2), jerarquía y exclusiones (Q4 a Q6), mirada con destino (Q11), personajes parecidos distinguidos (Q16), nada inventado (Q17), objetos con texto (Q18).
+```bash
+python3 scripts/comprobar_prompt.py <archivo>.txt --style ccd --duration N [--audio medicion.json]
+```
 
-Un fallo en cualquiera se corrige antes de entregar.
+Después repasa las **10 trampas propias de estética CCD**:
 
----
-
-## Comprobaciones de calidad (Q1 a Q20)
-
-Se pasan siempre, en el Paso 0 y en la lectura adversaria del Paso 13. No miran el estilo (eso es el núcleo): miran que el prompt diga lo mismo que las referencias, que la física y que el reloj, y que no se contradiga. Son los errores de prompting que más se repitieron al generar con estas skills, en borradores del Video Prompter y en prompts propios (cuatro escenas de prueba, 2026-10-27 y 28). Son los mismos que el eje 11 de `estilo-espontaneo-viral`, aquí con su arreglo en esta estética. Cada comprobación que falla se arregla con lo mínimo y, si cambia algo material, se lista en "Supuestos".
-
-**Referencias y modo del modelo**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
+| # | Trampa propia de CCD | Cómo se evita |
 |---|---|---|
-| Q1 | Referencia cuyo **estado** contradice el arco del texto: local sin el elemento que se usa, pose del primer frame que no admite la acción, mesa o props distintos, personas que no deberían estar | El modelo copia el estado de la imagen o mezcla las dos versiones. `defines only [...]. Do not use [...]`; lo que falta, como `the only addition`; si es protagonista, recomendar editar la imagen |
-| Q2 | Modo del modelo incompatible con el conjunto de materiales (primer frame más fichas o audio en Lite: `i2v` y `ref` no se combinan) | Comprobar con `ailab info <modelo>`; versión principal más variante `i2v` con el vestuario en texto |
-| Q3 | `Exactly as @ImageN` o `frame 0.00 is exactly @ImageN` mientras se excluye parte de la imagen | Contradicción. Se limita a lo que sí se toma (posición, altura, ángulo) |
-| Q4 | Negativa que choca con lo que la imagen contiene (`no text` con carteles, `no phone` con móvil visible, `no other people` con extras en la imagen) | Se reescribe sobre lo que la imagen trae (`no other text than in @ImageN`) |
-| Q5 | Ficha con paneles sin cabeza, cuello difuminado o rostros borrosos | Cuerpo de unos paneles con la cabeza de otros, zona borrosa excluida, todos son un único diseño |
-| Q6 | Primer frame y ficha que difieren en un detalle visible (ropa, mano, cruz o logotipo en la espalda) | El modelo copia la ficha y pierde el detalle. Jerarquía dicha una vez: el primer frame manda en 0.00 y la ficha en lo que el frame no muestra |
-| Q7 | Cambio de ratio respecto a la referencia o al prompt original, resuelto cambiando una palabra | La ventana recorta los lados. Se reescribe qué queda a cada lado y se avisa. Con primer frame manda la imagen |
+| 1 | Aparato equivocado (sale móvil moderno) | Compacta digital de los 2000 siempre; nada de `phone footage` o `smartphone camera` |
+| 2 | Flash disparado o luz que parpadea | Luz en cámara continua de principio a fin (`never firing`); nunca flash intermitente |
+| 3 | AE confundida con apagón de luz | Declarar la AE como medición (`camera metering, never a light dimming`) + `★ NO LIGHT IN THIS SCENE EVER CHANGES. ★` |
+| 4 | Presupuesto de lente desfasado | El número exacto de AF, AE y flare del presupuesto cuadra 1:1 con `In-lens:` en los stages |
+| 5 | Acercamiento convertido en zoom | Escribir `physical movement, NEVER a zoom`; cero verbos de zoom óptico o digital |
+| 6 | Verbos que contradicen movimiento llano | Usar `pans`, `drifts`, `walks closer`; nunca `swings`, `whips`, `snaps` ni `zooms` |
+| 7 | Uso arriesgado de la palabra `cut` | Usar `cut` solo en `Hard cut` final o `cut off` de encuadre; fuera de ahí, `Same continuous take` o `stops at N.00s` |
+| 8 | Secundarios u oyentes congelados | Cada oyente lleva papel activo y `Do not freeze [Name] while [Speaker] speaks` |
+| 9 | Piel suavizada o bokeh de retrato | Piel con poros (`no beauty filter`), grano grueso constante y gran profundidad de campo de sensor pequeño |
+| 10 | Operador visible sin motivo | Operador anónimo nunca visto ni oído; si es personaje de la escena, aparece solo con disparador motivado y sin ver el aparato |
 
-**Cámara, geometría y ritmo**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
-|---|---|---|
-| Q8 | Cámara que promete mantener en cuadro algo que el operador no puede filmar desde su posición (vehículo, pilares, puertas, velocidad del sujeto frente a la del operador, luz que cambia por delante) | Prometer lo imposible produce un movimiento roto o un sujeto fuera de plano. Cobertura con números (Paso 5); se cierra el movimiento antes o se cambia la ruta |
-| Q9 | Distancias o escalas que no cuadran con las acciones (`3 m` frente a `dos zancadas`) | Una cifra por distancia, escrita una vez, comprobada con zancadas de 1,3 a 1,5 m |
-| Q10 | Lados sin sistema (`left` y `right` sin decir de quién; `his left` con dos hombres) | `frame-left` y `frame-right` desde la cámara; el lado de un personaje con su nombre |
-| Q11 | `Faces the camera`, `toward the camera`, `eye contact` o `looks at` sin destino, sobre todo en secundarios y extras | Equivale a mirar a la lente. Política con la lente por persona (Paso 7) y destino de cada mirada |
-| Q12 | Ocupación por stage fuera de 0,5 a 1,0, o diálogo que no cabe con sus gestos y la cámara | RÁPIDO o LENTO. Cálculo del Paso 2; se quita una acción, se reparte o se alarga |
-| Q13 | Presupuesto de lente que no coincide con los eventos descritos, evento sin causa o AE sin bloqueo de luz | Contradicción interna. El número de eventos descritos es el del presupuesto; AE con su bloqueo de luz (Paso 6) |
-| Q14 | Absolutos que chocan con el resto: `never still` frente a un plano sostenido sin deriva, `never addresses the camera` frente a un guiño a la lente (si es una excepción, se declara con su momento), `the only light` frente a luces visibles, `exactly N people` frente a extras | Se comprueba cada `only`, `never`, `always`, `exactly` y `whole` contra el resto del prompt |
-| Q15 | Vocabulario que contradice lo que el movimiento "no es": `swings`, `whips`, `snaps`, `zooms` en la descripción de un movimiento que se declara simple | El modelo ejecuta la palabra, no la negación. Se usa `pans`, `drifts`, `turns`, `walks closer` |
-
-**Personas y contenido**
-
-| ID | Qué se busca | Por qué falla y cómo se arregla |
-|---|---|---|
-| Q16 | Personajes con el mismo vestuario o aspecto parecido (dos hombres, gemelos, uniformes), o pronombres sueltos con varias personas del mismo género | Se funden, se intercambian o aparece un tercero. Posiciones fijas, nombre del rol en cada frase, contacto limitado a lo pedido, `never swap`, recuento exacto |
-| Q17 | Elementos, sonidos o reacciones que el input no trae (los añadió el agente), o sonidos imposibles por distancia o por cristal | Con audio exacto, nada nuevo. Sin él, solo sonido plausible para el micro de la compacta a esa distancia; el detalle sonoro escondido, uno como máximo y solo sin audio exacto |
-| Q18 | Objetos pequeños con texto o símbolos (cartas, carteles, matrículas, etiquetas) y pantallas, sin regla de legibilidad, sitio ni cantidad | Se vuelven legibles al azar o se multiplican. `tiny, unreadable` o `text stays as in @ImageN`; las pantallas, como en el Paso 9 |
-| Q19 | Formato: mapa de referencias antes del primer encabezado, stages sin `Initial state` o `End state`, efectos agrupados al final, nombres de personaje dentro de `< >`, diálogo entre comillas, guion largo en los rangos de tiempo | Se reconstruye en la plantilla sin preguntar. Rangos con guion simple |
-| Q20 | La palabra `cut` fuera de sus dos usos validados (punto de salida y `cut off` de encuadre): `no cuts`, `cuts in`, `cut to` | El modelo la lee como un corte. Se sustituye (`moves into the gap`, `the footage stops exactly at N.00s`) |
+*(Para auditoría crítica neutra completa en 9 ejes o reparar un vídeo ya generado, deriva a `refinar-prompt`.)*
 
 ---
 
@@ -547,7 +520,7 @@ Con primer frame, el ratio es el de esa imagen (`📐 Aspect ratio: 4:3, lo fija
 - **El input trae estética de móvil, UGC o cámara de otro tipo:** se convierte a la compacta CCD (el móvil solo existe como prop) y se indica en "Supuestos". Si el usuario quiere conservarlo, esta skill no es la adecuada: `estilo-espontaneo-viral` o `estilo-ugc`.
 - **Cambio de ratio respecto a la referencia o al original:** Q7. Se reescribe el layout y se avisa.
 - **Borrador de un agente que añadió cosas que la idea no pidió:** se comparan con la idea original (Q17) y se quitan, o se dejan y se listan en "Supuestos" si no cambian la historia.
-- **El usuario reporta un fallo tras generar:** síntoma → causa mínima → se cambia una variable → se refuerza con repetición (Paso 12) → se conserva todo lo que funcionaba. Consultar primero la matriz de diagnóstico de la guía de Seedance 2.5.
+- **El usuario reporta un fallo tras generar:** derivar a `refinar-prompt` en Modo Reparar (síntoma -> causa mínima -> cambio quirúrgico protegiendo la estética CCD).
 
 ## Output esperado
 
@@ -557,66 +530,11 @@ Con primer frame, el ratio es el de esa imagen (`📐 Aspect ratio: 4:3, lo fija
 
 Nada más: sin explicación, sin QA visible, sin traducción. Si el usuario pide explicación, comparación o diagnóstico, se responde en castellano.
 
-## Verificación
+## Verificación antes de entregar
 
-Antes de entregar, todo debe ser "sí":
-
-**Formato Seedance 2.5**
-- ¿Encabezados en corchetes en el orden de la plantilla, y un evento principal por stage con estado inicial o de continuidad y estado final?
-- ¿Todo el diálogo está entre `{ }` y ninguna línea ni palabra del diálogo va entre comillas normales?
-- ¿Cada hablante tiene idioma, variedad, forma de decirlo y nombre declarados antes de su primera línea?
-- ¿Cada fragmento aparece una sola vez, en su stage, con el texto literal del input?
-- ¿Los gestos y movimientos anclados van justo después de su fragmento, sin repetir el texto?
-- ¿SFX y ambiente en `< >` inline junto a su causa; música en `( )` solo si existe; subtítulos en `【 】` solo si se piden?
-- ¿Ningún nombre de personaje o prop va entre `< >`?
-- ¿Parámetros fuera del bloque, duración entera entre 4 y 30 s y ratio coherente con el primer frame?
-
-**Referencias y tiempo**
-- ¿Todos los handles son compactos, sin nombres de archivo, UUIDs ni "first image"?
-- ¿Cada material tiene una línea con alias vinculado, qué usa y qué no usa?
-- ¿Primer frame y localización están diferenciados?
-- ¿Límites `.00/.50`, rangos de 1,00 s o más, consecutivos y cerrando en el total?
-- ¿Con audio exacto, los stages caen en las pausas reales del audio?
-- ¿Ningún evento fino lleva timestamp propio?
-
-**Cámara**
-- ¿Está definido quién filma, a qué altura, con qué mano, si camina y cuál es su límite?
-- ¿Cada movimiento tiene disparador, arranque tardío, trayecto simple, aterrizaje imperfecto y lo que no es?
-- ¿La intensidad del temblor cambia con el estado del operador?
-- ¿Cero zooms, whips, estabilización, slow motion y sonidos de movimiento?
-- ¿Los eventos de lente están contados, con causa, duración y "silent, in-lens"?
-- ¿La AE está descrita como medición y hay un bloqueo de luz si hace falta?
-
-**Estética**
-- ¿El aparato es una compacta CCD de los 2000 y no queda ninguna referencia a móvil como cámara?
-- ¿Piel con poros, grano más fuerte en sombras, luz de cámara constante que nunca dispara, sin grade?
-- ¿Sin bokeh de retrato ni poca profundidad cinematográfica?
-
-**Personas**
-- ¿El principal arranca a mitad de acción o desde la pose exacta del primer frame?
-- ¿Cada personaje tiene política con la lente y plan de mirada?
-- ¿Mano con la que habla fijada y sin cambios?
-- ¿Cada gesto tiene anclaje, forma, recorrido, tamaño, significado, diferencia con los demás y lectura errónea bloqueada?
-- ¿Cada pausa tiene conducta dentro?
-- ¿Cada secundario tiene uno de los cinco papeles y, en cada stage, mirada, manos, cuerpo y lo que no hace?
-- ¿Nadie está congelado mientras otro habla?
-- ¿Recuento exacto de personas?
-
-**Calidad (Q1 a Q20)**
-- ¿Estado de cada imagen comprobado contra el arco (Q1), jerarquía entre primer frame y ficha dicha (Q6) y modo del modelo comprobado si hay primer frame más otras referencias (Q2)?
-- ¿Negativas sin contradecir lo que contienen las imágenes (Q4) y objetos con texto con su regla de legibilidad (Q18)?
-- ¿Cobertura de cámara con números (Q8), distancias coherentes con las zancadas (Q9) y lados desde la cámara (Q10)?
-- ¿Ocupación de cada stage entre 0,5 y 1,0, o justificada, con el diálogo medido (Q12)?
-- ¿Presupuesto de lente igual a los eventos descritos y cada evento con su causa (Q13)?
-- ¿Absolutos comprobados contra el resto del prompt (Q14) y vocabulario coherente con lo que cada movimiento "no es" (Q15)?
-- ¿Mirada con destino en todos, también en secundarios y extras (Q11), y personajes parecidos distinguidos por posición y rol (Q16)?
-- ¿Nada inventado por el agente (Q17), rangos de tiempo con guion simple (Q19) y `cut` solo en el punto de salida y en el encuadre (Q20)?
-
-**Props, sonido y final**
-- ¿Recuento de props, ciclos de vida, mano por stage y reparto final?
-- ¿Audio exacto respetado sin inventar su contenido, o paleta de micro de cámara con voces a su distancia real?
-- ¿Corte seco en el final exacto, sin pose, y frase de intención?
-- ¿Sin restos de iteraciones anteriores, sin em dashes y con cifras que salen solo del input o de la medición?
+1. Ejecutar `python3 scripts/comprobar_prompt.py <archivo>.txt --style ccd --duration N` -> 0 errores.
+2. Repasar las **10 trampas propias de estética CCD** (Paso 13) y comprobar que cada referencia tiene su rol y exclusiones, cada persona tiene mirada/manos/papel activo y el micro es el de la compacta.
+3. Sin em dashes (`U+2014`), sin restos de iteraciones anteriores y sin cifras inventadas.
 
 ## Mantenimiento
 
@@ -624,6 +542,7 @@ Antes de entregar, todo debe ser "sí":
 - **Cada fallo visto en generación** se añade a la lista de fallos conocidos del Paso 12 cuando aparece en 2 o más prompts distintos.
 - Historial de cambios:
   - 1.0.0: primera versión pública para la comunidad de Ailendra Labs.
+  - 1.1.0: admite crear desde idea además de refinar, añade `scripts/comprobar_prompt.py` (`--style ccd`) y `scripts/medir_audio.py`, adelgaza la auditoría genérica hacia `refinar-prompt` conservando el 100 % del núcleo CCD, Anexo A y Anexo B.
 - Ampliaciones de estética **pendientes de validar** (no usar hasta probarlas): smear vertical de CCD en fuentes muy brillantes y deriva visible del balance de blancos automático al cambiar de interior a exterior.
 - Revisar la skill si AILAB cambia la sintaxis de referencias, si cambia la guía de Seedance 2.5 o si el modelo por defecto deja de ser Seedance 2.5.
 - Señal de obsolescencia: los vídeos salen estabilizados o limpios pese a seguir la plantilla. En ese caso, revisar los bloques de los Pasos 3 y 4 con generaciones nuevas.
@@ -817,7 +736,7 @@ The camera is a viewpoint only, held in one hand at chest height by a man who is
 In-lens budget: exactly three autofocus hunts (two on her, one on Hugo), two automatic-exposure adaptations and one subtle sun flare, each silent and described in its stage. Nothing else.
 Not used anywhere: cuts before the out-point, whips, smears, snaps, optical or digital zoom, punch-ins, stabilisation, slow motion, speed ramps, transitions, palm-over-lens, camera turning around.
 
-[Stage 1 | 0.00–2.50s]
+[Stage 1 | 0.00-2.50s]
 Initial state: frame 0.00 is exactly @Image1, with the unsteadiness already present. She is already mid-step at frame right, walking to frame left toward the open doorway, her face turned back over her right shoulder into the lens, her hands clasped in front of her. The woman in the lilac shirt stands out on the terrace.
 Primary event: she walks left and delivers her first line. Her hands come apart on the first step: the right becomes her talking hand, the left hangs and swings. Dialogue language: American English. She says in a quiet, silky, unbothered American English at natural conversational speed, letting you in on something, faintly amused: {No one is telling you how to make your AI look like this,} As she begins this phrase her brows lift slightly as her chin tips back over her shoulder toward the lens. On its last two words her right hand comes up and draws a single loose circle in the air in front of her, index finger slightly extended, taking in the door, the terrace and the sea in one round sweep: she means exactly this, the world she is standing in. The phrase runs as one flowing line with no gaps and finishes cleanly.
 Performance: she blinks once mid-phrase; her eyes land on the lens casually and slide off toward where she is walking before the phrase is done; a small breath at the end. The tail of her hair and a few loose strands move with each step.
@@ -826,7 +745,7 @@ Camera: her walk drifts further left than the camera expects. The camera swings 
 Sound: <Her steps on the terracotta tile> <The sea washing faintly through the open door> <A light wind> <The other woman's steps fading on the terrace stone> <A door opens faintly somewhere else in the house>
 End state: she is at the left side of the frame, partly cut by the edge; the terrace behind her is empty.
 
-[Stage 2 | 2.50–4.50s]
+[Stage 2 | 2.50-4.50s]
 Continue from the previous stage: same room, same light, the terrace empty, the handheld still unsteady.
 Primary event: she turns back toward the doorway and delivers her second line. She turns halfway back and walks right toward the doorway opening, her front open to the camera. She continues in the same easy American English, matter-of-fact, almost naming what is in front of you: {The skin,} On this phrase her right hand passes in front of her own face, palm toward her face, across her cheek and up past her temple. She continues without a pause: {light,} On this phrase both hands come up and open outward at waist height, palms turning up and out into the space around her, presenting the air and the light itself. Her hands travel away from her body and never come back toward her chest, face or torso; she does not point at herself or at any single object. Small, offhand, barely a gesture at all: two hands, low and open, nothing like the round sweep of Stage 1. At the same moment the camera makes a small tilt toward the light, the sea and the sky above the sea and comes straight back to her; she stays in frame throughout, no hold on the sky. She continues without a pause, reaching the doorway as she speaks: {that old camera look.} As she begins this phrase her right hand lifts loosely toward the camera and drops again: one open, soft hand, fingers relaxed and together. She does NOT point with her index finger, does NOT jab and does NOT bring the hand back toward herself. A slight smile arrives with it and stays; her eyes soften. It is immediately readable that she loves that look.
 Camera: as she turns back, the man corrects across to find her again a beat late.
@@ -834,7 +753,7 @@ In-lens: as she lands back in frame, the autofocus hunts and catches her for abo
 Sound: <Her steps changing direction on the tile> <The wind now clearly audible through the doorway> <The first gulls calling>
 End state: she is at the doorway, her right hand dropping from the lift toward the camera, her hair livelier near the open door.
 
-[Stage 3 | 4.50–5.50s]
+[Stage 3 | 4.50-5.50s]
 Continue from the previous stage: she is at the doorway, finishing her line.
 Primary event: she walks out through the doorway while her last words are still landing. Her left hand comes up and touches the edge of the white door as she passes it, her body already turning out toward the terrace and the sea. She does not stop in the doorway: her last words land already outside, and she keeps moving off to the left, away from the camera's side of the frame. She reaches the doorway by walking there and goes through it by walking through it. The moment she is out, the wind off the sea catches her hair hard, lifting and streaming it sideways across her back and face.
 Camera: the man follows her out through the doorway and ends one step outside. At the end of the stage, without any cut, the camera turns slightly to the right and almost straightens: a plain hand movement at ordinary hand speed, not a whip, not sped up, no smear, no sound.
@@ -842,7 +761,7 @@ In-lens: the autofocus hunts and catches her for about a second as she crosses t
 Sound: <The wind coming up strong and constant, gusting on the microphone> <The sea below> <Gulls clearly audible> <Her hand softly touching the door>
 End state: she is outside moving left; the camera is one step outside, turning right.
 
-[Stage 4 | 5.50–7.00s]
+[Stage 4 | 5.50-7.00s]
 Continue from the previous stage: the camera turning right on the terrace, the wind constant.
 Primary event: Hugo, already there, answers straight into the lens. He is already in the frame the instant the camera lands, just in front of the doorway; he does not arrive. He has come from the right side of the terrace, from outside, on his way after her, and pauses for a second in passing just to say something. Framing: roughly 1 metre from the lens, head, shoulders, chest, arms and waist filling the frame, cut at the waist; his legs are not in frame. His collar and the loose tail of his tie move in the wind. With no dead air, he looks into the lens. Dialogue language: English with a slight Australian accent. Hugo says in warm, easy, low-key Australian English, with quiet certainty, speaking to us and not to her: {But I will,} On this phrase the stress lands on the second word, as if he is the one who will show us; he winks with a slight smile, gives a small tip of his head toward himself, blinks naturally and makes one small hand gesture.
 In-lens: the autofocus hunts briefly and catches him in about half a second, silently.

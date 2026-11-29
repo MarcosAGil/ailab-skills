@@ -62,9 +62,23 @@ else
 fi
 
 # 8. Skill AILAB (Ailendra Labs) + sesión
-A=$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)
+A=""
+if [ -n "${AILAB_SKILL:-}" ] && [ -f "$AILAB_SKILL/scripts/ailab.mjs" ]; then
+  A="$AILAB_SKILL"
+else
+  for cand in \
+    "$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)" \
+    "$HOME/.claude/plugins/marketplaces/ailendra-labs/skills/ailab" \
+    "$(cd "$(dirname "$0")/../../../Utilidades/ailab" 2>/dev/null && pwd)" \
+    "$(cd "$(dirname "$0")/../../ailab" 2>/dev/null && pwd)" \
+    "$HOME/.claude/skills/ailab" \
+    "$HOME/.codex/skills/ailab"; do
+    [ -n "$cand" ] && [ -f "$cand/scripts/ailab.mjs" ] && { A="$cand"; break; }
+  done
+fi
 if [ -n "$A" ]; then
-  ok "Skill AILAB" "$(basename "$(dirname "$(dirname "$A")")") ($A)"
+  VER="$(basename "$(dirname "$(dirname "$A")")")"
+  ok "Skill AILAB" "$VER ($A)"
   if command -v node >/dev/null 2>&1; then
     if node "$A/scripts/ailab.mjs" balance >/tmp/ailab_balance.$$ 2>&1; then ok "Sesión AILAB" "$(tail -1 /tmp/ailab_balance.$$)"
     else aviso "Sesión AILAB" "sin sesión: el usuario ejecuta en SU terminal: node $A/scripts/ailab.mjs login"; fi

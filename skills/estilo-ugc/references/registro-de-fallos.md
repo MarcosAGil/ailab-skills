@@ -1,6 +1,6 @@
 # Registro de fallos y correcciones
 
-La autopsia detallada de cada fallo (causa raíz y defensa) está en `errores-conocidos.md`. Este registro recoge lo que el usuario cuenta al generar.
+La reparación de fallos tras generar está centralizada en `refinar-prompt` (Modo Reparar). Este registro recoge hipótesis y casos reales del usuario en estética UGC.
 
 Un registro vivo. Cada vez que el usuario cuenta un fallo visto al generar y confirma la causa y el cambio, se añade una fila. Una regla solo se endurece cuando el mismo fallo aparece en **dos prompts distintos**.
 

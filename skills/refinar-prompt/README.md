@@ -1,38 +1,19 @@
 <p align="center"><img src="assets/AILL.png" alt="Ailendra Labs" width="120"></p>
 
-# Refinar prompt (auditoría crítica de Seedance 2.5)
+# Refinar prompt (auditoría crítica y reparación de Seedance 2.5)
 
-**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.0.0.
+**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.1.0.
 
-Audita con ojo crítico un prompt estructurado de Seedance 2.5 con todas sus referencias: ambigüedades, detalles que faltan, movimientos de cámara de riesgo, contradicciones, geometría imposible y stages demasiado rápidos o lentos. Propone una solución por punto y solo entrega el prompt refinado cuando el usuario quiere lanzarlo.
+Centraliza la **auditoría previa** y la **reparación post-generación** para cualquier prompt de Seedance 2.5 (cine, spot comercial, UGC, compacta CCD o espontáneo-viral), sin imponer ni cambiar su estética.
 
-## Funciona con cualquier caso de uso, mejor con AILAB
+## Modos
 
-- **Cualquier caso de uso.** La skill es texto y método: sirve para preparar y revisar prompts de vídeo con IA en cualquier plataforma que admita Seedance 2.5, con o sin cuenta de AILAB.
-- **Mucho mejor con AILAB.** El formato de salida y las comprobaciones (límites de materiales, modos del modelo, parámetros) están calibrados para Seedance 2.5 en AILAB. Con la skill `ailab` instalada, además, puedes comprobar el modo del modelo y generar desde el mismo agente.
+- **Modo Auditar (antes de generar):** ejecuta `scripts/comprobar_prompt.py`, pasa los 9 ejes más `references/deslices-borrador-ia.md` (Q1-Q15), entrega el informe con una propuesta por hallazgo y solo devuelve el prompt refinado cuando el usuario pide lanzarlo.
+- **Modo Reparar (después de generar):** cuando una generación sale mal, usa `references/reparacion.md` para localizar síntoma y causa, aplicar el cambio mínimo protegiendo lo que salió bien y entregar el prompt completo con `Cambio:`.
 
 ## Es autocontenida
 
-Todo lo que necesita está dentro de esta carpeta: la maestra y las guías en `references/`. No depende de archivos externos ni de otras skills. Las demás skills de la comunidad (`ailab`, `refinar-prompt`, `estilo-espontaneo-viral`, `estilo-amateur-ccd`, `estilo-ugc`) son opcionales y se citan solo como complemento.
-
-## Instalación
-
-**Claude Code**
-
-```bash
-mkdir -p ~/.claude/skills
-cp -R refinar-prompt ~/.claude/skills/
-```
-
-Reinicia la sesión e invócala con `/refinar-prompt`.
-
-**Claude (aplicación web o de escritorio)**
-
-Sube `refinar-prompt.zip` en la sección de Skills de los ajustes. El zip contiene la carpeta con `SKILL.md` en su raíz.
-
-**Otros agentes**
-
-`SKILL.md` y los archivos de `references/` son Markdown normal. Si tu herramienta no soporta skills, pega `SKILL.md` como instrucciones y deja que lea `references/` cuando lo necesite.
+Todo lo que necesita está dentro de esta carpeta (`references/` y `scripts/`). No depende de archivos externos ni de otras skills.
 
 ## Contenido
 
@@ -40,10 +21,16 @@ Sube `refinar-prompt.zip` en la sección de Skills de los ajustes. El zip contie
 refinar-prompt/
 ├── SKILL.md
 ├── README.md
+├── package.json
 ├── assets/AILL.png
-├── pruebas/                 prompts de regresión
+├── pruebas/                     prompts de regresión
+├── scripts/
+│   ├── comprobar_prompt.py      linter mecánico con --style neutro|cine|spot|ugc|ccd|espontaneo
+│   └── medir_audio.py           medición local de duración, silencios y palabras
 └── references/
     ├── maestra.md
+    ├── reparacion.md            protocolo de cambio mínimo y síntomas post-generación
+    ├── deslices-borrador-ia.md  comprobaciones Q1-Q15 de borradores y referencias
     ├── guia-seedance-2-5.md
     ├── ejemplos-seedance-2-5.md
     ├── cinelabs.md
@@ -53,7 +40,7 @@ refinar-prompt/
 
 ## Lo que no hace
 
-No escribe guiones ni crea prompts desde una idea, no convierte la estética a CCD o UGC y no envía nada a AILAB.
+No escribe guiones ni crea prompts desde cero (para eso están `estilo-ugc`, `estilo-cinematografico`, `estilo-spot-comercial`, `estilo-amateur-ccd` y `estilo-espontaneo-viral`), no cambia la estética de un prompt ni envía nada a AILAB.
 
 ## Idioma
 

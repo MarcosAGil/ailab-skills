@@ -1,6 +1,6 @@
 {
   "name": "refinar-prompt",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Auditoría crítica de prompts estructurados de Seedance 2.5 y sus referencias."
+  "description": "Auditoría crítica y reparación post-generación de prompts estructurados de Seedance 2.5 y sus referencias."
 }

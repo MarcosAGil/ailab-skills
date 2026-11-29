@@ -1,6 +1,6 @@
 {
   "name": "estilo-espontaneo-viral",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Prompts de Seedance 2.5 con estética espontánea grabada a mano."
+  "description": "Prompts de Seedance 2.5 con estética espontánea grabada a mano y comprobador mecánico propio."
 }

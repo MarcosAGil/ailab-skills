@@ -5,7 +5,7 @@ description: "Skill oficial de la comunidad de Ailendra Labs: sirve para cualqui
 
 # Estilo espontáneo-viral (Seedance 2.5)
 
-> **Skill oficial de la comunidad de Ailendra Labs.** Funciona para cualquier caso de uso de vídeo con IA, y funciona mucho mejor con AILAB: su formato de salida y sus comprobaciones están calibrados para Seedance 2.5 en AILAB, donde además puedes generar con la skill `ailab`. Es autocontenida: todo lo que necesita está dentro de su carpeta.
+> **Skill oficial de la comunidad de Ailendra Labs.** Versión 1.1.0. Funciona para cualquier caso de uso de vídeo con IA, y funciona mucho mejor con AILAB: su formato de salida y sus comprobaciones están calibrados para Seedance 2.5 en AILAB, donde además puedes generar con la skill `ailab`. Es autocontenida: todo lo que necesita está dentro de su carpeta.
 
 ## Paso 0. Triaje (antes de leer ningún archivo)
 
@@ -17,12 +17,12 @@ Esta parte vive aquí para funcionar sin ningún otro archivo. Clasifica lo que 
 
    | Si piden | Skill |
    |---|---|
-   | Auditar un prompt de Seedance 2.5 ya estructurado, sin pedir este estilo | `refinar-prompt` |
+   | Auditar un prompt de Seedance 2.5 ya estructurado sin pedir este estilo, o reparar un vídeo que salió mal | `refinar-prompt` |
    | Estética CCD de compacta | `estilo-amateur-ccd` |
    | UGC de móvil | `estilo-ugc` |
-   | Edición, extensión, storyboard, montaje o transiciones | `seedance-25-ailendra-labs` |
-   | Campaña, moda o lujo cinematográfico | una skill de dirección cinematográfica de campañas |
-   | Otro modelo de vídeo | el Video Prompter de AILAB |
+   | Anuncio o spot comercial de producto/marca | `estilo-spot-comercial` |
+   | Escena de cine o ficción | `estilo-cinematografico` |
+   | Edición conservadora u otro modelo de vídeo | el Video Prompter de AILAB |
    | Guion hablado | una skill de guion |
    | Hooks o ángulos de contenido | una skill de ideación de contenido |
    | Enviar a AILAB | `ailab` |
@@ -45,13 +45,13 @@ Esta parte vive aquí para funcionar sin ningún otro archivo. Clasifica lo que 
 
 Lee la maestra, entera: `references/maestra.md`.
 
-Después lee, enteras, las guías que la maestra indica en "Fuentes y quién manda en cada cosa", todas dentro de `references/`: `guia-seedance-2-5.md` y `auditoria-refinar-prompt.md` son obligatorias en el flujo completo; `ejemplos-seedance-2-5.md`, `cinelabs.md`, `camera-movement.md`, `actinglabs.md` y `ugc.md` según lo que toque. No escribas de memoria.
+Después lee, enteras, las guías que la maestra indica en "Fuentes y quién manda en cada cosa", todas dentro de `references/`: `guia-seedance-2-5.md` es obligatoria en el flujo completo; `ejemplos-seedance-2-5.md`, `cinelabs.md`, `camera-movement.md`, `actinglabs.md` y `ugc.md` según lo que toque. No escribas de memoria.
 
-Sigue el flujo de tres fases de la maestra: análisis (estilo con el eje 10, calidad con el eje 11, reglas, errores y mejoras, con una propuesta por punto), valoración (preguntas, registro de decisiones y re-auditoría tras cada respuesta) y generación (solo cuando el usuario acepta y responde: prompt con todas las referencias, la arquitectura de Seedance 2.5, la disciplina de referencias, las reglas de redacción y la lectura adversaria final). Regla de oro: conserva el contenido y el movimiento de la entrada, escribe siempre la cámara con el ADN de cámara de la maestra (el dispositivo manda y siempre como un testigo que presencia la escena, muy realista y serio: la cámara ES el aparato y nunca se ve, aspecto real del aparato, encuadre, lente y movimiento por stage) y añade arquitectura, detalle y apuntes técnicos.
+Sigue el flujo de tres fases de la maestra: análisis (estilo con los 10 rasgos y las 10 trampas propias de espontáneo-viral, proponiendo arreglos), valoración (preguntas y registro de decisiones) y generación (prompt con la arquitectura de Seedance 2.5, disciplina de referencias y comprobación mecánica obligatoria con `python3 scripts/comprobar_prompt.py <archivo>.txt --style espontaneo --duration N`). Regla de oro: conserva el contenido y el movimiento de la entrada, escribe siempre la cámara con el ADN de cámara de la maestra (el dispositivo manda y siempre como un testigo que presencia la escena, muy realista y serio: la cámara ES el aparato y nunca se ve, aspecto real del aparato, encuadre, lente y movimiento por stage) y añade arquitectura, detalle y apuntes técnicos.
 
-Dos comprobaciones que no se saltan, vengan de donde vengan: si hay primer fotograma más otras referencias, comprobar el modo del modelo (Q2); y si la entrada es un borrador del Video Prompter, pasar primero los deslices del agente (Q8, Q12, Q16, Q18, Q19).
+Para auditoría crítica neutra profunda en 9 ejes o reparar un vídeo ya generado que salió mal, deriva a `refinar-prompt`.
 
-Todas las rutas `references/...` y `pruebas/...` son relativas a la carpeta de esta skill (el "Base directory" que indica tu agente al cargarla). No hace falta ningún otro archivo.
+Todas las rutas `references/...`, `scripts/...` y `pruebas/...` son relativas a la carpeta de esta skill (el "Base directory" que indica tu agente al cargarla). No hace falta ningún otro archivo.
 
 Si tu agente no tiene herramienta de preguntas interactivas (por ejemplo `AskUserQuestion`), escribe las preguntas numeradas con opciones A, B y C y la recomendada marcada.
 

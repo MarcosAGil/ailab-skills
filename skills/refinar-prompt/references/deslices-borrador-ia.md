@@ -1,0 +1,21 @@
+# Deslices típicos de borradores de IA y referencias (Q1 a Q15)
+
+Lista de comprobación rápida heredada de pruebas reales con borradores de Video Prompter y prompts propios en Seedance 2.5. Se pasa siempre en la auditoría antes de bajar al detalle de los nueve ejes.
+
+| ID | Qué se busca | Por qué falla y propuesta recomendada |
+|---|---|---|
+| Q1 B | Referencia cuyo **estado** contradice el arco del texto (atril vacío con orador hablando, mesa distinta, falta el objeto que se rompe) | El modelo copia el estado de la imagen o mezcla versiones. Declarar `@ImageN defines only [...]. Do not use [pose, estado, personas]` y declarar lo que falta como `the only addition` en `[Scene]` (si es protagonista, editar la imagen antes) |
+| Q2 B | Modo del modelo incompatible con los adjuntos (primer frame más hoja de personaje en Seedance 2.5 Lite, donde `i2v` y `ref` no se combinan) | Comprobar con `ailab info <modelo>` si hay `ailab` instalada. Si no combinan, proponer la versión `ref` (primer frame en texto) o variante `i2v` con el vestuario descrito |
+| Q3 I | `Exactly as @ImageN` o `frame 0.00 is identical to @ImageN` mientras se excluye parte de la imagen | Contradicción directa. Limitar a lo que sí se hereda (`same position, height and angle`) |
+| Q4 I | Negativa que choca con lo que la referencia contiene (`no banners` con banderas visibles, `no text` con carteles en la imagen) | El modelo duda entre texto e imagen. Sustituir por `no other text or logo than in @ImageN` |
+| Q5 I | Hoja de personaje con paneles sin cabeza, cuello difuminado o rostros borrosos | Declarar qué paneles aportan cuerpo y cuáles cabeza, excluir la zona borrosa (`Do not use the blurred areas`) y fijar que son una única persona |
+| Q6 I | Primer frame y hoja de personaje que difieren en un detalle visible (espalda, logotipo, mano) | El modelo copia la hoja y borra el detalle. Fijar jerarquía explícita: el primer frame manda en 0.00 y la hoja en lo que el frame no muestra |
+| Q7 I | Cambio de ratio respecto a la referencia o al original resuelto cambiando solo una palabra | El recorte vertical cambia los lados. Reescribir qué queda en `screen-left` y `screen-right`. Con primer frame manda el ratio de la imagen |
+| Q8 B | Cámara dentro de un vehículo o en desplazamiento que promete mantener en cuadro algo imposible por pilares, ángulos o velocidad relativa | Calcular cobertura real (ángulo del parabrisas, pilares, velocidad en m/s, obstáculos que cambian la luz). Acortar el tramo o cortar antes del punto ciego |
+| Q9 I | Lados ambiguos (`left` / `right` sin sistema; `his left` con varios personajes del mismo género) | Escribir `screen-left` / `screen-right` (desde cámara) y el lado personal con el nombre del personaje (`Mara's left hand`) |
+| Q10 B | `Faces the camera`, `toward the camera` o `eye contact` sin destino en personajes o extras | El modelo lo interpreta como mirar a la lente. Declarar destino concreto de cada mirada y `never addresses the camera` |
+| Q11 I | Elementos, reacciones o sonidos inventados por un borrador previo (sirenas, ecos, celebraciones que no estaban en la idea), o sonidos imposibles a esa distancia o tras un cristal | Filtrar contra la idea original y la física acústica; quitar lo inventado y amortiguar lo que está lejos o tras cristal |
+| Q12 I | Objetos pequeños con texto, matrículas, etiquetas o pantallas sin regla de legibilidad ni cantidad | Declarar `tiny, unreadable` o `text stays as in @ImageN, never redrawn` y ocultar pantallas salvo referencia exacta |
+| Q13 I | Personajes con el mismo vestuario o aspecto parecido descritos con pronombres sueltos (`he`, `they`) | Se funden o intercambian. Fijar posiciones, nombrar por rol único en cada frase (`Front Knight`, `Rear Knight`) y añadir `never fuse, never swap` |
+| Q14 I | Presupuesto de eventos de lente (AF, AE, flare) en contradicción con lo escrito en los tramos (p. ej. presupuesto 0 y luego `autofocus hunts`) | Cuadrar el número exacto del presupuesto con los tramos y, si no aplica (p. ej. móvil con foco fijo), usar `focus stays locked` |
+| Q15 I | Palabra `cut` usada en tomas continuas (`no cuts`, `cuts in`, `cut to`) en estéticas sensibles (espontáneo-viral, UGC, CCD) | El modelo suele ejecutar la palabra `cut` como un corte. Sustituir por `Same continuous take.` o `the footage stops at N.00s` |

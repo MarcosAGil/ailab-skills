@@ -1,0 +1,6 @@
+{
+  "name": "estilo-spot-comercial",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Método autónomo de prompting para spots con IA: dirección visual, arco, catálogo de 23 planos, sintaxis Seedance 2.5 y comprobador propio; carpeta de proyecto opcional."
+}

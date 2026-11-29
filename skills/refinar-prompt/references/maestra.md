@@ -17,13 +17,16 @@ No impone estética, no cambia la historia y no envía nada a AILAB: entrega el 
 
 ## Flujo
 
-Tres fases. La conversación manda: la skill reconoce en qué fase está por lo que dice el usuario.
+Tiene **dos modos de entrada**:
 
-| Fase | Se activa cuando el usuario... | Qué hace la skill |
+- **Modo Auditar (antes de generar):** tres fases. La conversación manda: la skill reconoce en qué fase está por lo que dice el usuario.
+- **Modo Reparar (después de generar):** cuando el usuario vuelve con un vídeo generado que ha salido con un fallo, lee `references/reparacion.md` y aplica su protocolo de cambio mínimo (síntoma, segundo exacto, causa en el prompt, cambio quirúrgico, comprobación mecánica y entrega completa con `Cambio:`), respetando siempre la estética original.
+
+| Fase (Modo Auditar) | Se activa cuando el usuario... | Qué hace la skill |
 |---|---|---|
-| 1. Auditoría | Pasa el prompt y las referencias ("revísalo", "refínalo", "cómo lo ves") | Coteja referencias, audita y entrega el informe con una propuesta por hallazgo |
+| 1. Auditoría | Pasa el prompt y las referencias ("revísalo", "refínalo", "cómo lo ves") | Pasa `comprobar_prompt.py`, coteja referencias, revisa `deslices-borrador-ia.md` + 9 ejes y entrega el informe |
 | 2. Valoración | Responde a los hallazgos ("1 vale", "el 3 con la B", "el 4 no me preocupa", texto libre, "decide tú") | Anota cada decisión, re-audita por si abre un problema nuevo y enseña qué queda pendiente |
-| 3. Lanzamiento | Dice que lo quiere lanzar ("lánzalo", "lo quiero lanzar", "dame el prompt", "listo, vamos") | Escribe el prompt refinado con las decisiones, lo re-audita en silencio y lo entrega |
+| 3. Lanzamiento | Dice que lo quiere lanzar ("lánzalo", "lo quiero lanzar", "dame el prompt", "listo, vamos") | Escribe el prompt refinado con las decisiones, pasa `comprobar_prompt.py`, re-audita en silencio y lo entrega |
 
 Reglas del flujo:
 
@@ -31,7 +34,7 @@ Reglas del flujo:
 - **Lanzar con puntos abiertos:** se entrega el prompt igualmente. Cada punto pendiente se resuelve con la propuesta recomendada y se lista en `Supuestos`. Si queda algún bloqueante abierto, se avisa en la primera línea, antes del prompt. Excepción: lo que obliga a escribir diálogo nuevo (traducción, frase nueva) o a cambiar la duración no va a `Supuestos`. Se enseña la línea concreta y se pide OK antes de entregar, aunque haya llegado la señal de lanzar. Si el idioma del diálogo no es castellano y no trae variedad, se pregunta cuál.
 - **"Decide tú":** sobre un punto, aplica la propuesta de ese punto. Sobre todo, aplica todas las propuestas pendientes. En ningún caso se entrega el prompt hasta la señal de lanzar (salvo que el usuario lo pida en la misma frase: "decide tú y dámelo").
 - **En la fase 2 no se reescribe el prompt.** Como mucho, si el usuario lo pide o una decisión es delicada, se enseña la frase concreta que cambiaría.
-- **Fallo tras generar:** si el usuario vuelve con un vídeo que ha fallado, se vuelve a la fase 1 centrada en el síntoma.
+- **Fallo tras generar (Modo Reparar):** lee `references/reparacion.md` y aplica el cambio mínimo protegiendo lo que funcionaba. Si el fallo se repite tras dos reparaciones, se avisa de que la causa es estructural y se propone reestructurar.
 
 ## Inputs
 
@@ -44,10 +47,11 @@ Si falta una referencia que el prompt menciona, o sobra una que el prompt no usa
 ## Tools
 
 - `Read` de cada imagen de referencia, siempre.
+- Comprobación mecánica previa y final: `python3 scripts/comprobar_prompt.py <archivo>.txt --style <neutro|cine|spot|ugc|ccd|espontaneo> [--duration N] [--audio medicion.json]`.
 - Vídeo: `ffprobe`, cortes con `select='gt(scene,0.1)'` y un mosaico de fotogramas para leerlo con `Read`.
-- Audio: `ffprobe` (duración), `ffmpeg -af silencedetect=noise=-35dB:d=0.15` (pausas), `whisper <archivo> --model small --language es --word_timestamps True --output_format json` (tiempos por palabra). Whisper falla con siglas como "IA": manda el texto literal.
+- Audio: `python3 scripts/medir_audio.py <archivo> --out medicion.json` (o `ffprobe`, `ffmpeg silencedetect` y `whisper`). Whisper falla con siglas como "IA": manda el texto literal.
 - `wc -c` para la longitud del prompt.
-- `references/guia-seedance-2-5.md` es la autoridad de formato. `references/actinglabs.md` y `references/camera-movement.md` ayudan con dramaturgia y vocabulario de cámara.
+- `references/guia-seedance-2-5.md` es la autoridad de formato. `references/deslices-borrador-ia.md` recoge los deslices típicos Q1-Q15 de borradores de IA. `references/reparacion.md` recoge el protocolo de reparación tras generar. `references/actinglabs.md`, `references/cinelabs.md` y `references/camera-movement.md` ayudan con dramaturgia, dirección espacial y vocabulario de cámara.
 
 ---
 
@@ -384,13 +388,15 @@ Aquí salen R1 a R5, E4, E6 y P11: un reloj que en la hoja está en la otra muñ
 
 **Paso 4. Auditoría.**
 
-1. Detector de lenguaje ambiguo, incluidos todos los absolutos.
-2. Los nueve ejes, sin saltarse ninguno.
-3. Pasada de continuidad y ocupación de cada stage, con total.
-4. Cada movimiento de cámara contra la matriz y la tabla de riesgos.
-5. Lo que las referencias, el audio o el vídeo ya responden no se pregunta.
-6. **Segunda pasada de sospecha** en los ejes que salieron limpios, buscando su fallo más típico: dónde acaba la cámara, qué hace la mano libre, estado final, lado de la cámara y mecánica de puertas, el stage más cargado y el más vacío.
-7. **Fallos ya vistos:** si el usuario contó un fallo de una generación anterior, se busca la frase que lo provoca y se cita como causa probable (por ejemplo, luces que se apagan por un "the sun is the only light source").
+1. Si hay terminal, ejecutar `python3 scripts/comprobar_prompt.py <archivo>.txt --style <estetica_detectada>` (si el prompt es de UGC, CCD, espontáneo, spot o cine, usar su `--style`; si es neutro, `--style neutro`).
+2. Detector de lenguaje ambiguo, incluidos todos los absolutos.
+3. Deslices típicos de borradores de IA y referencias (`references/deslices-borrador-ia.md`, Q1 a Q15).
+4. Los nueve ejes, sin saltarse ninguno.
+5. Pasada de continuidad y ocupación de cada stage, con total.
+6. Cada movimiento de cámara contra la matriz y la tabla de riesgos.
+7. Lo que las referencias, el audio o el vídeo ya responden no se pregunta.
+8. **Segunda pasada de sospecha** en los ejes que salieron limpios, buscando su fallo más típico: dónde acaba la cámara, qué hace la mano libre, estado final, lado de la cámara y mecánica de puertas, el stage más cargado y el más vacío.
+9. **Fallos ya vistos:** si el usuario contó un fallo de una generación anterior, aplicar `references/reparacion.md` y citar la línea que lo provoca como causa probable.
 
 **Paso 5. Informe.** Formato fijo:
 
@@ -548,12 +554,12 @@ Sin traducción del prompt, sin QA visible, sin em dashes. La skill no envía el
 - **Ratio distinto al del primer frame:** manda la imagen; se avisa.
 - **Referencia con texto, etiquetas o símbolos** (nombres en una hoja de personaje, logotipos, rótulos): se marca R5 y se propone excluirlos de forma explícita.
 - **Plantillas de edición o extensión de Seedance 2.5** (`[Edit Goal]`, extensión): se auditan, pero se respeta su estructura; no se les añaden stages, ratio ni duración.
-- **Fallo reportado tras generar:** fase 1 centrada en el síntoma, con la matriz de diagnóstico de la guía. Se cambia lo mínimo y se refuerza el bloqueo.
+- **Fallo reportado tras generar (Modo Reparar):** leer entero `references/reparacion.md` y aplicar su protocolo de cambio mínimo (síntoma, causa en el prompt, cambio quirúrgico, `comprobar_prompt.py` y entrega con `Cambio:`), respetando siempre la estética original.
 - **La entrada no es un prompt estructurado de Seedance 2.5** (idea, brief, mensaje, transcripción, petición de guion o pregunta de qué estética usar): no se audita ni se escribe nada. Primero, una línea diciendo que no es un prompt estructurado. Después:
   - La intención en una frase.
   - `Dato` (lo que ha dicho) y `Supuesto` (lo que deduces), quitando las muletillas pero sin tocar las palabras que podrían ser diálogo literal.
   - Como mucho 6 huecos por decidir: duración y ratio, referencias de persona y producto, diálogo literal e idioma, quién lleva la cámara, localización, final.
-  - Adónde va: look de móvil o UGC a `estilo-ugc`; escena cotidiana grabada por un testigo a `estilo-espontaneo-viral`; el resto a `seedance-25-ailendra-labs`; un guion a una skill de guion.
+  - Adónde va: look de móvil o UGC a `estilo-ugc`; compacta digital de los 2000 a `estilo-amateur-ccd`; escena cotidiana grabada por un testigo a `estilo-espontaneo-viral`; anuncio o spot comercial de producto/marca a `estilo-spot-comercial`; escena cinematográfica o ficción a `estilo-cinematografico`; otros modelos de vídeo al Video Prompter de AILAB; un guion a una skill de guion.
 
   Si pregunta qué estética usar, se describe el alcance de cada skill y no se recomienda ninguna. Objetivos como "viral" o "que venda" no se auditan: se dice que la skill de creación los necesita como decisiones concretas.
 - **Caso no contemplado:** se dice en una línea y se propone cómo resolverlo. No se improvisan reglas nuevas.
@@ -597,3 +603,4 @@ Prompts de regresión (probados el 2026-10-26). Si se cambia el catálogo, la sk
 - Revisar si cambia la guía de Seedance 2.5.
 - Historial de cambios:
   - 1.0.0: primera versión pública para la comunidad de Ailendra Labs.
+  - 1.1.0: centraliza `reparacion.md` (Modo Reparar post-generación para cualquier estética), `deslices-borrador-ia.md` (Q1-Q15), `scripts/comprobar_prompt.py` (con perfiles `--style`) y `scripts/medir_audio.py`. Actualiza las derivaciones eliminando referencias a skills retiradas.

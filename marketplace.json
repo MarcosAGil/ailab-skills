@@ -45,16 +45,17 @@
       "features": [
         "Comprueba si la idea encaja con el estilo y corrige los errores comunes de prompting",
         "Disciplina de referencias: una referencia, una responsabilidad",
-        "Prompt final con la arquitectura de Seedance 2.5 para AILAB"
+        "Prompt final con la arquitectura de Seedance 2.5 y scripts locales de comprobación"
       ],
       "requirements": [
         "Claude Code o Codex",
-        "Una idea, un prompt o referencias (imágenes, vídeo o audio)"
+        "Una idea, un prompt o referencias (imágenes, vídeo o audio)",
+        "Python 3 opcional para los scripts de comprobación y medición de audio"
       ],
       "billing": "No genera vídeos ni consume créditos de AILAB. El uso del agente se factura según tu propio plan.",
-      "setup": "Instala la carpeta con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-espontaneo-viral. No necesita token de AILAB.",
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-espontaneo-viral. No necesita token de AILAB. Conserva references/ y scripts/.",
       "example": "Usa $estilo-espontaneo-viral con esta idea: un señor intenta aparcar una Vespa en una calle estrecha y los vecinos opinan desde el balcón.",
-      "workflow": "Estudia la entrada, busca errores, propone cómo arreglarlos, pregunta y, cuando aceptas, entrega el prompt de Seedance 2.5. No audita prompts de otro estilo, no hace CCD ni UGC y no envía nada a AILAB."
+      "workflow": "Estudia la entrada, busca errores, propone cómo arreglarlos, valida con su comprobador local y entrega el prompt de Seedance 2.5. No escribe guion ni audita en neutro y no envía nada a AILAB."
     },
     {
       "id": "estilo-amateur-ccd",
@@ -64,20 +65,21 @@
       "install_ids": [
         "estilo-amateur-ccd"
       ],
-      "summary": "Lleva un prompt de vídeo ya hecho a la estética de cámara compacta digital CCD de los 2000: operador humano, cámara en mano, grano y piel real.",
+      "summary": "Crea o transforma un prompt de vídeo a la estética de cámara compacta digital CCD de los 2000: operador humano, cámara en mano, grano y piel real.",
       "features": [
         "Operador con cuerpo, cámara que bota y llega tarde",
         "Autofoco, exposición, grano y sonido del micro integrado",
-        "Dirección total de cada persona y formato Seedance 2.5"
+        "Crea desde una idea o adapta borradores con formato Seedance 2.5 y scripts locales"
       ],
       "requirements": [
         "Claude Code o Codex",
-        "Un prompt de vídeo ya escrito (vale el borrador del Video Prompter)"
+        "Una idea, un borrador o un prompt ya escrito",
+        "Python 3 opcional para los scripts de comprobación y medición de audio"
       ],
       "billing": "No genera vídeos ni consume créditos de AILAB. El uso del agente se factura según tu propio plan.",
-      "setup": "Instala la carpeta con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-amateur-ccd. No necesita token de AILAB.",
-      "example": "Usa $estilo-amateur-ccd con este prompt y llévalo a la estética de compacta CCD de los 2000.",
-      "workflow": "Revisa el prompt, aplica el estilo amateur CCD con todo el detalle y corrige los errores comunes de prompting. No crea prompts desde una idea suelta, no sirve para ediciones conservadoras, Genjutsu ni motion graphics."
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-amateur-ccd. No necesita token de AILAB. Conserva references/ y scripts/.",
+      "example": "Usa $estilo-amateur-ccd con esta idea: dos amigos grabándose en una cocina en 2006 mientras intentan montar una lámpara.",
+      "workflow": "Revisa el encargo o borrador, aplica la estética amateur CCD completa, pasa sus trampas y comprobador local, y entrega el prompt listo para Seedance 2.5. No hace UGC ni motion graphics y no envía nada a AILAB."
     },
     {
       "id": "estilo-ugc",
@@ -87,7 +89,7 @@
       "install_ids": [
         "estilo-ugc"
       ],
-      "summary": "Audita y refina prompts de vídeo UGC para que parezcan grabados con un móvil: sin móvil visible y con vibración, enfoque, luz y entorno creíbles.",
+      "summary": "Crea o convierte prompts de vídeo UGC para que parezcan grabados con un móvil: sin móvil visible y con vibración, enfoque, luz y entorno creíbles.",
       "features": [
         "Once formatos, de selfie y producto a entrevista y podcast",
         "Gestos ligados al texto hablado literal",
@@ -101,7 +103,55 @@
       "billing": "No genera vídeos ni consume créditos de AILAB. El uso del agente se factura según tu propio plan.",
       "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-ugc. No necesita token de AILAB. Conserva references/ y scripts/.",
       "example": "Usa $estilo-ugc con este prompt, las referencias y el audio de Seed Audio. Quiero realismo de móvil y conservar mi diálogo literal.",
-      "workflow": "Audita en diez ejes, pregunta y refina. Por defecto 9:16, una toma e imperfección natural. Modos completo, diagnóstico y rápido. No escribe guion, ganchos ni CTA y no genera vídeos."
+      "workflow": "Aplica el test de coherencia y las diez trampas UGC, pregunta en máximo dos rondas o decide en modo rápido, y valida con lint_prompt.py. Por defecto 9:16, una toma e imperfección natural. Para auditoría neutra o reparar vídeos fallidos deriva a refinar-prompt; no escribe guion ni genera vídeos."
+    },
+    {
+      "id": "estilo-cinematografico",
+      "collection": "prompting",
+      "category": "Prompting",
+      "icon": "scan",
+      "install_ids": [
+        "estilo-cinematografico"
+      ],
+      "summary": "Convierte una idea, un borrador o un vídeo de referencia en un prompt de Seedance 2.5 con dirección de cine: óptica, cámara, luz, física, actuación, diálogo y sonido.",
+      "features": [
+        "Ocho looks de cine, del drama de gran formato al spot de producto",
+        "Óptica en grados con candado contra la deriva, luz motivada y física en cadena",
+        "Extiende vídeos y replica el lenguaje de una referencia manteniendo los bloques"
+      ],
+      "requirements": [
+        "Una idea, un borrador o un vídeo de referencia, con sus referencias en orden",
+        "El guion exacto si alguien habla",
+        "Python 3 opcional para los scripts de comprobación"
+      ],
+      "billing": "No genera vídeos ni consume créditos de AILAB. El uso del agente se factura según tu propio plan.",
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-cinematografico. No necesita token de AILAB. Conserva references/ y scripts/.",
+      "example": "Usa $estilo-cinematografico: una pareja discute en la cocina de noche, 12 s para YouTube. Te paso las hojas de cara, la foto de la cocina y el diálogo exacto.",
+      "workflow": "Ficha de rodaje, comprobación previa y prompt en inglés con diálogo literal entre llaves. Por defecto una toma continua, 16:9, sin música ni texto en pantalla. Modos crear, convertir, rápido, extender y replicar; para diagnóstico neutro o reparar vídeos fallidos deriva a refinar-prompt. No escribe guion y no genera vídeos."
+    },
+    {
+      "id": "estilo-spot-comercial",
+      "collection": "prompting",
+      "category": "Prompting",
+      "icon": "scan",
+      "install_ids": [
+        "estilo-spot-comercial"
+      ],
+      "summary": "Método completo e independiente para convertir la idea de un anuncio en prompts de imagen y vídeo profesionales con catálogo de cámaras, dirección visual, arco del spot y consistencia de producto.",
+      "features": [
+        "Catálogo con 23 movimientos de cámara explicados sin tecnicismos",
+        "Dirección visual, arco del anuncio, escaleta e imágenes ancla",
+        "Sintaxis Seedance 2.5, reglas de materiales y comprobador mecánico incluidos"
+      ],
+      "requirements": [
+        "Una idea de anuncio o producto y sus referencias",
+        "El texto o diálogo exacto si lleva voz",
+        "Python 3 opcional para los scripts de comprobación y proyecto"
+      ],
+      "billing": "No genera ni consume créditos de AILAB por sí sola. Si generas imágenes o vídeos con ailab, pide autorización tras mostrar el coste.",
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $estilo-spot-comercial. No necesita token de AILAB. Conserva references/ y scripts/.",
+      "example": "Usa $estilo-spot-comercial: necesito un anuncio 9:16 de 20 s para Instagram de un perfume de vidrio ámbar, con plan de planos y primer prompt en Seedance 2.5.",
+      "workflow": "Pregunta si quieres trabajar en chat o con carpeta de proyecto, define concepto, arco, dirección visual y cámaras, fija bloques de producto y personaje para toda la serie y valida cada prompt con scripts/comprobar_prompt.py antes de entregar."
     },
     {
       "id": "refinar-prompt",
@@ -111,20 +161,21 @@
       "install_ids": [
         "refinar-prompt"
       ],
-      "summary": "Audita con ojo crítico un prompt de Seedance 2.5 con sus referencias: ambigüedades, huecos, cámaras que van a fallar y stages mal medidos.",
+      "summary": "Audita en neutro un prompt de Seedance 2.5 con sus referencias antes de generar y repara vídeos que ya han salido mal sin cambiar tu estética elegida.",
       "features": [
-        "Hallazgos citando el prompt, con una solución por punto",
-        "Coteja texto, imágenes, vídeo y audio",
-        "Solo entrega el prompt refinado cuando quieres lanzarlo"
+        "Auditoría en nueve ejes y catálogo de deslices de borrador (Q1 a Q15)",
+        "Modo Reparar centralizado con diagnóstico de síntomas y cambio mínimo quirúrgico",
+        "Scripts locales para comprobar sintaxis (--style) y medir audio de referencia"
       ],
       "requirements": [
         "Claude Code o Codex",
-        "Un prompt estructurado de Seedance 2.5 y sus referencias"
+        "Un prompt de Seedance 2.5, sus referencias o los fallos de un vídeo ya generado",
+        "Python 3 opcional para los scripts de comprobación"
       ],
       "billing": "No genera vídeos ni consume créditos de AILAB. El uso del agente se factura según tu propio plan.",
-      "setup": "Instala la carpeta con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $refinar-prompt. No necesita token de AILAB.",
-      "example": "Usa $refinar-prompt con este prompt de Seedance 2.5 y sus referencias. Dime qué va a fallar antes de lanzarlo.",
-      "workflow": "Lee el prompt y las referencias, dice qué falla y por qué, propone soluciones y espera tu decisión. No escribe guiones ni crea prompts desde una idea y no convierte la estética a CCD o UGC."
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Abre una conversación nueva e invoca $refinar-prompt. No necesita token de AILAB. Conserva references/ y scripts/.",
+      "example": "Usa $refinar-prompt en modo Reparar: este prompt me ha invertido el gesto en el segundo 4 y la voz se corta al final. Dime qué línea tocar.",
+      "workflow": "Modo Auditar inspecciona prompt, referencias y audio antes de gastar créditos; Modo Reparar localiza el fallo en el vídeo generado y aplica el cambio mínimo sobre la causa exacta. No cambia la estética de cine, UGC, spot ni CCD."
     },
     {
       "id": "personaje-consistente",

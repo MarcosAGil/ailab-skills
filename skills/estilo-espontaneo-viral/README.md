@@ -2,9 +2,9 @@
 
 # Estilo espontáneo-viral (Seedance 2.5)
 
-**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.0.0.
+**Skill oficial de la comunidad de Ailendra Labs.** Versión 1.1.0.
 
-Crea y refina prompts de Seedance 2.5 en estilo espontáneo-viral: una escena cotidiana que parece grabada a mano por un testigo con móvil, sin cámara profesional. Recibe una idea, un prompt (incluido el borrador del Video Prompter), un vídeo de referencia, imágenes o audio. Comprueba el estilo, las reglas y los errores comunes de prompting, propone arreglos, pregunta y entrega el prompt con la arquitectura de Seedance 2.5.
+Crea y refina prompts de Seedance 2.5 en estilo espontáneo-viral: una escena cotidiana que parece grabada a mano por un testigo con móvil, sin cámara profesional. Recibe una idea, un prompt (incluido el borrador del Video Prompter), un vídeo de referencia, imágenes o audio. Comprueba el estilo (10 rasgos y 10 trampas propias), propone arreglos, pregunta y entrega el prompt con la arquitectura de Seedance 2.5 validado por `scripts/comprobar_prompt.py`.
 
 ## Funciona con cualquier caso de uso, mejor con AILAB
 
@@ -40,13 +40,16 @@ Sube `estilo-espontaneo-viral.zip` en la sección de Skills de los ajustes. El z
 estilo-espontaneo-viral/
 ├── SKILL.md
 ├── README.md
+├── package.json
 ├── assets/AILL.png
 ├── pruebas/                 borradores reales para regresión
+├── scripts/
+│   ├── comprobar_prompt.py  comprobación mecánica (--style espontaneo)
+│   └── medir_audio.py       medición de audio en local
 └── references/
-    ├── maestra.md           reglas, ejes de auditoría, plantilla y casos
+    ├── maestra.md           reglas, 10 rasgos, 10 trampas propias, plantilla y casos
     ├── guia-seedance-2-5.md
     ├── ejemplos-seedance-2-5.md
-    ├── auditoria-refinar-prompt.md
     ├── cinelabs.md
     ├── camera-movement.md
     ├── actinglabs.md
@@ -55,7 +58,7 @@ estilo-espontaneo-viral/
 
 ## Lo que no hace
 
-No audita prompts de otro estilo (usa `refinar-prompt`), no hace estética CCD ni UGC (`estilo-amateur-ccd`, `estilo-ugc`), no escribe guion y no envía nada a AILAB.
+No audita prompts neutros ni repara vídeos fallidos tras generar (usa `refinar-prompt`), no hace estética CCD ni UGC (`estilo-amateur-ccd`, `estilo-ugc`), no hace cine ni spots (`estilo-cinematografico`, `estilo-spot-comercial`), no escribe guion y no envía nada a AILAB.
 
 ## Idioma
 

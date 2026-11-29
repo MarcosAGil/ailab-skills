@@ -1,0 +1,38 @@
+[Generation Goal]
+Create an 8-second live-action scene in ONE continuous take: a woman reads a note in a hallway and answers a call from off-screen. Same as before for the lighting.
+
+[Critical]
+1. SPOKEN WORDS: exactly 1 braced line, said by the woman only.
+
+[Characters]
+The woman: about 35, short dark hair, grey wool coat. Voice: low, measured, Castilian Spanish from Madrid.
+
+[Scene]
+A narrow hallway at dusk, the camera 2 m in front of her at 1.6 m height. A window at screen-left is the only light.
+
+[Visual Style]
+Naturalistic large-format drama look with soft highlight roll-off and fine grain in the shadows.
+
+[Lighting]
+Key light: the window from screen-left, soft and cool, falling on the left side of her face. Exposure is set for her face.
+
+[Camera]
+47° field of view from about 2 m away for a waist-up shot. The perspective stays natural and grounded.
+
+[Stage 1 | 0.00-4.00s]
+Initial state: she holds the note in both hands. The note corresponds to @Image1: use its paper and folds only.
+Primary event: the dolly pushes in slowly toward her, then pulls back to the starting distance. The light gradually becomes warmer.
+Sound: <paper crinkles as she unfolds the note>.
+End state: she holds the note at chest height.
+
+[Stage 2 | 4.00-8.00s]
+Continue from the previous stage: the note is still in her hands.
+Dialogue language: Spanish (Spain). She says, quietly, without looking up: {Ya voy}
+Camera: locked-off, the frame does not move.
+End state: she lowers the note.
+
+[Maintain Consistency]
+One continuous take, no cuts. No on-screen text, no subtitles, no captions, no watermark. No music.
+
+[Audio]
+A narrow hallway with a short, dry reverb. Continuous ambience: a distant television behind a closed door.

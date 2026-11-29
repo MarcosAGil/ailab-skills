@@ -69,7 +69,7 @@ Si falta:
    rotarla en el dashboard de OpenRouter si le preocupa.
 
 Si falta `ffmpeg`/`ffprobe`/`yt-dlp`, dilo explicitamente (`brew install
-ffmpeg yt-dlp`) — los scripts tambien lo comprueban y cortan con el mismo
+ffmpeg yt-dlp`): los scripts tambien lo comprueban y cortan con el mismo
 mensaje.
 
 ## Paso 1: elegir modo y fuente
@@ -78,10 +78,10 @@ mensaje.
 
 Si el usuario escribe `/vervideo <fuente>` sin modo, pregunta antes de procesar:
 
-> **Completo** — Gemini 3.6 ve el video entero de una vez. Mejor para
+> **Completo:** Gemini 3.6 ve el video entero de una vez. Mejor para
 > descripcion narrativa rica (estetica, plano a plano, sonido). Mas caro,
 > una sola llamada.
-> **Mini** — frames por cambio de escena + transcripcion. Mejor para
+> **Mini:** frames por cambio de escena + transcripcion. Mejor para
 > analisis tipo editor (pacing, hook, momentos citables) con reporte
 > estructurado. Mas barato, mas rapido.
 
@@ -89,7 +89,7 @@ Si el usuario escribe `/vervideo <fuente>` sin modo, pregunta antes de procesar:
 - Una **URL publica** (YouTube, TikTok, Instagram, Vimeo, X, y "cientos mas"
   via yt-dlp). Se descarga a un directorio temporal, nunca queda en el
   repositorio de trabajo. Si el contenido requiere login (Stories privados,
-  video bloqueado por region) fallara — no reintentes en bucle, dile a
+  video bloqueado por region) fallara: no reintentes en bucle, dile al
   usuario que ese contenido no es accesible sin sesion.
 - Una **ruta local** (`.mp4`, `.mov`, `.mkv`, `.webm`...). No se descarga
   nada, se procesa donde esta.
@@ -102,24 +102,24 @@ Envia el video entero (comprimido si hace falta) a `google/gemini-3.6-flash`
 via OpenRouter en una sola llamada, y Gemini devuelve el analisis narrativo
 completo en Markdown.
 
-### Paso 1.5 — preguntar el enfoque
+### Paso 1.5: preguntar el enfoque
 
 **Antes de ejecutar el script**, pregunta al usuario en
 que quiere que se centre el analisis (a menos que ya lo haya dicho en el
 mensaje, ej. "analiza la estetica de este video"):
 
 > **Pregunta:** "En que quieres que se centre el analisis?"
-> - **Estetica** — paleta, luz, grano, tratamiento de color
-> - **Personajes** — fisico, vestuario, expresion, actuacion
-> - **Camara** — planos, angulos, movimientos, raccord
-> - **Audio** — musica, diseno sonoro, entonacion
-> - **General** — las 5 secciones equilibradas, sin priorizar ninguna
+> - **Estetica:** paleta, luz, grano, tratamiento de color
+> - **Personajes:** fisico, vestuario, expresion, actuacion
+> - **Camara:** planos, angulos, movimientos, raccord
+> - **Audio:** musica, diseno sonoro, entonacion
+> - **General:** las 5 secciones equilibradas, sin priorizar ninguna
 
 Si el usuario pide otra cosa que no encaja en esas 5 categorias (ej. "el ritmo de
 montaje", "los productos que aparecen"), usa `--focus otro --focus-detalle
 "<lo que pidio>"`.
 
-### Paso 2 — ejecutar
+### Paso 2: ejecutar
 
 ```bash
 python3 ~/.claude/skills/vervideo/scripts/completo.py "<fuente>" \
@@ -141,11 +141,11 @@ El script:
 - Imprime en stderr el uso de tokens y el coste aproximado en dolares.
 
 Si ffmpeg no esta instalado o la API devuelve error (clave invalida, sin
-creditos, modelo no disponible), el script corta con el mensaje tal cual —
+creditos, modelo no disponible), el script corta con el mensaje tal cual:
 no lo intentes interpretar ni reintentar en bucle sin decirle al usuario que
 esta pasando.
 
-### Paso 3 — entregar el resultado
+### Paso 3: entregar el resultado
 
 1. Dale al usuario un resumen breve en el chat (2-3 lineas: de que va el
    video, cuantos planos, si tiene voz/musica).
@@ -166,16 +166,16 @@ leer los frames.
 ### Presupuesto de frames
 
 Segun duracion del video (nunca mas de 100 frames en total):
-- ≤30s → hasta 30 frames
-- 30s-1min → hasta 40
-- 1-3min → hasta 60
-- 3-10min → hasta 80
-- \>10min → 100, escaneo disperso (se avisa en el reporte)
+- <=30s -> hasta 30 frames
+- 30s-1min -> hasta 40
+- 1-3min -> hasta 60
+- 3-10min -> hasta 80
+- \>10min -> 100, escaneo disperso (se avisa en el reporte)
 
 Si un video detecta muy pocos o ningun cambio de escena (plano fijo largo),
 el script cae a muestreo uniforme.
 
-### Paso 2 — ejecutar
+### Paso 2: ejecutar
 
 ```bash
 python3 ~/.claude/skills/vervideo/scripts/mini.py "<fuente>" --intent "<por que se ve esto>"
@@ -183,17 +183,17 @@ python3 ~/.claude/skills/vervideo/scripts/mini.py "<fuente>" --intent "<por que 
 
 En Codex, sustituye `~/.claude/skills/` por `~/.codex/skills/`.
 
-La pregunta o interes del usuario ES el intent — pasala siempre que tengas
+La pregunta o interes del usuario ES el intent: pasala siempre que tengas
 alguna senal (la pregunta que hizo, un objetivo declarado). Sin intent, el
 script funciona igual pero el TL;DR del reporte queda menos enfocado.
 
 Flags opcionales:
-- `--out-dir DIR` — mantener los archivos de trabajo en un sitio concreto.
-- `--max-frames N` — bajar el tope de frames (presupuesto mas ajustado).
-- `--resolution W` — ancho del frame en px (default 512; sube a 1024 solo si
+- `--out-dir DIR`: mantener los archivos de trabajo en un sitio concreto.
+- `--max-frames N`: bajar el tope de frames (presupuesto mas ajustado).
+- `--resolution W`: ancho del frame en px (default 512; sube a 1024 solo si
   hace falta leer texto en pantalla).
-- `--language es` — forzar idioma de transcripcion (por defecto autodetecta).
-- `--no-whisper` — no transcribir, solo frames (si no hay key o no hace
+- `--language es`: forzar idioma de transcripcion (por defecto autodetecta).
+- `--no-whisper`: no transcribir, solo frames (si no hay key o no hace
   falta texto).
 
 El script imprime un JSON con: `workdir`, `report_path`, `duration_s`,
@@ -201,14 +201,14 @@ El script imprime un JSON con: `workdir`, `report_path`, `duration_s`,
 alta 0-10s), `pacing` (`cuts`, `cuts_per_min`, `mean_shot_length_s`),
 `sparse_warning`, `has_transcript`.
 
-### Paso 3 — leer los frames
+### Paso 3: leer los frames
 
 Lee cada frame de `scene_frames` y `hook_frames` con la herramienta visual
 disponible. Hazlo por lotes razonables y en paralelo cuando el cliente lo permita.
 Estan en orden cronologico con su `label` (`mm:ss.ss`) para alinearlos con la
 transcripcion del `report.md`.
 
-### Paso 4 — responder y rellenar el reporte
+### Paso 4: responder y rellenar el reporte
 
 Con frames + transcripcion + `report.md` como evidencia:
 
@@ -217,10 +217,10 @@ Con frames + transcripcion + `report.md` como evidencia:
    `report.md`, en orden: TL;DR, momentos clave, hook microscope
    (frame a frame: cambio visual x lo que se dice, identifica el patron de
    hook), perfil editorial, momentos citables, entidades, conceptos.
-3. No dejes marcadores sin rellenar — un reporte a medias no sirve como
+3. No dejes marcadores sin rellenar: un reporte a medias no sirve como
    artefacto de referencia.
 
-### Paso 5 — entregar
+### Paso 5: entregar
 
 1. Resumen breve en el chat.
 2. Adjunta o enlaza `report.md` con la herramienta disponible en el cliente.
@@ -239,11 +239,11 @@ Un unico backend: `openai/whisper-large-v3-turbo` via
 `POST https://openrouter.ai/api/v1/audio/transcriptions`, con el audio
 mandado como JSON base64 (`input_audio.data` + `format: wav`) y
 `response_format: verbose_json` para timestamps por segmento y palabra.
-Misma `OPENROUTER_API_KEY` que el modo completo — no hace falta ninguna
+Misma `OPENROUTER_API_KEY` que el modo completo: no hace falta ninguna
 clave adicional de Groq/OpenAI.
 
 Si la transcripcion falla (clave invalida, sin creditos, audio raro), el
-script avisa por stderr y continua solo con frames — no cortes el analisis
+script avisa por stderr y continua solo con frames: no cortes el analisis
 por eso, dile al usuario que el reporte va sin transcripcion.
 
 ## Notas
@@ -254,16 +254,16 @@ por eso, dile al usuario que el reporte va sin transcripcion.
 - Modelo de transcripcion fijado en `openai/whisper-large-v3-turbo`
   (variable `MODEL` en `transcribe.py`).
 - Gemini no procesa el video a la resolucion temporal real (24-30fps), lo
-  muestrea internamente — el modo mini (frames explicitos por cambio de
+  muestrea internamente: el modo mini (frames explicitos por cambio de
   escena) da timestamps mas fiables cuando eso importa.
 - No inventes datos si el analisis no responde algo: dilo tal cual, no
   rellenes huecos.
 
 ## Seguridad y permisos
 
-- Descarga con `yt-dlp` solo contenido publico — no inicia sesion en
+- Descarga con `yt-dlp` solo contenido publico: no inicia sesion en
   ninguna plataforma, sin cookies ni cuentas.
-- El modo completo manda el video entero (base64) a OpenRouter →
+- El modo completo manda el video entero (base64) a OpenRouter ->
   `google/gemini-3.6-flash`.
 - El modo mini NO manda el video entero a ningun sitio: solo manda a
   OpenRouter los frames extraidos (que el agente lee con las herramientas del

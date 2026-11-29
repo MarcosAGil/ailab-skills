@@ -16,7 +16,20 @@ set -u
 [ $# -lt 3 ] && { sed -n 2,16p "$0"; exit 2; }
 PROMPT="$1"; OUT="$2"; shift 2
 RES="${RESOLUCION:-2K}"; AR="${PROPORCION:-16:9}"
-S="${AILAB_SKILL:-$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)}"
+S=""
+if [ -n "${AILAB_SKILL:-}" ] && [ -f "$AILAB_SKILL/scripts/ailab.mjs" ]; then
+  S="$AILAB_SKILL"
+else
+  for cand in \
+    "$(ls -d "$HOME"/.claude/plugins/cache/ailendra-labs/ailab/*/skills/ailab 2>/dev/null | sort -V | tail -1)" \
+    "$HOME/.claude/plugins/marketplaces/ailendra-labs/skills/ailab" \
+    "$(cd "$(dirname "$0")/../../../Utilidades/ailab" 2>/dev/null && pwd)" \
+    "$(cd "$(dirname "$0")/../../ailab" 2>/dev/null && pwd)" \
+    "$HOME/.claude/skills/ailab" \
+    "$HOME/.codex/skills/ailab"; do
+    [ -n "$cand" ] && [ -f "$cand/scripts/ailab.mjs" ] && { S="$cand"; break; }
+  done
+fi
 [ -z "$S" ] && { echo "No encuentro la skill AILAB (ver references/01-requisitos-e-instalacion.md)"; exit 1; }
 CLI="node $S/scripts/ailab.mjs"
 args=(); for f in "$@"; do [ -f "$f" ] || { echo "No existe: $f"; exit 1; }; args+=(--image_urls "$f"); done

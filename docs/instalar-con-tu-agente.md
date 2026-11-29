@@ -36,11 +36,11 @@ El token se crea en tu cuenta de AILAB (sección de tokens para agentes). Despu�
 Copia y pega este prompt. Si solo quieres algunas, borra de la lista las que no necesites:
 
 ```text
-Instala estas skills oficiales de la comunidad de Ailendra Labs en este agente: estilo-espontaneo-viral, estilo-amateur-ccd, estilo-ugc, refinar-prompt y personaje-consistente.
+Instala estas skills oficiales de la comunidad de Ailendra Labs en este agente: estilo-espontaneo-viral, estilo-amateur-ccd, estilo-ugc, estilo-cinematografico, estilo-spot-comercial, refinar-prompt y personaje-consistente.
 
 1. Comprueba que tengo Git y Node.js 18.17 o posterior. Si falta algo, explícame cómo instalarlo y para aquí.
 2. Si no existe, clona https://github.com/MarcosAGil/ailab-skills.git en `~/ailab-skills`. Si ya existe, entra y ejecuta `git pull --ff-only`; si tiene cambios locales, para y avísame.
-3. Desde esa carpeta, ejecuta `node tools/install.mjs estilo-espontaneo-viral estilo-amateur-ccd estilo-ugc refinar-prompt personaje-consistente --target claude` si eres Claude Code, o con `--target codex` si eres Codex.
+3. Desde esa carpeta, ejecuta `node tools/install.mjs estilo-espontaneo-viral estilo-amateur-ccd estilo-ugc estilo-cinematografico estilo-spot-comercial refinar-prompt personaje-consistente --target claude` si eres Claude Code, o con `--target codex` si eres Codex.
 4. personaje-consistente genera con AILAB: si no tengo el plugin de AILAB instalado, avísame (funciona igual en modo solo prompts).
 5. Dime qué se ha instalado y recuérdame abrir una sesión nueva.
 ```
@@ -48,15 +48,14 @@ Instala estas skills oficiales de la comunidad de Ailendra Labs en este agente: 
 | Skill | Para qué sirve |
 |---|---|
 | `estilo-espontaneo-viral` | Escena cotidiana que parece grabada a mano con el móvil, en Seedance 2.5. |
-| `estilo-amateur-ccd` | Lleva un prompt a la estética de compacta digital CCD de los 2000. |
-| `estilo-ugc` | Audita y refina prompts UGC para que parezcan grabados con un móvil. |
-| `refinar-prompt` | Auditoría crítica de un prompt de Seedance 2.5 con sus referencias. |
+| `estilo-amateur-ccd` | Crea o lleva un prompt a la estética de compacta digital CCD de los 2000. |
+| `estilo-ugc` | Crea o convierte prompts UGC para que parezcan grabados con un móvil. |
+| `estilo-cinematografico` | Dirección de cine completa para Seedance 2.5 (óptica, luz, física, actuación y looks L1-L8). |
+| `estilo-spot-comercial` | Método para spots comerciales: arco, 23 fichas de cámara, producto consistente y Seedance 2.5. |
+| `refinar-prompt` | Auditoría crítica neutra y Modo Reparar posgeneración para prompts de Seedance 2.5. |
 | `personaje-consistente` | Personaje de IA consistente entre vídeos: ficha, hojas de referencia y voz. |
 
-¿Quieres también **Ver vídeo** (`vervideo`), que analiza un vídeo existente: estética, guion, planos,
-sonido y montaje? Añade `vervideo` a la lista del prompt. Necesita Python 3.9, FFmpeg, FFprobe y
-yt-dlp, y tu propia clave de OpenRouter, que configuras tú en `~/.config/openrouter/.env` (nunca en el
-chat). Se cobra en tu cuenta de OpenRouter, no en los créditos de AILAB.
+Si quieres también **Entorno consistente** (`entorno-consistente`, espacios consistentes con Blender y Nano Banana 2.1) o **Ver vídeo** (`vervideo`, análisis de vídeo con tu clave de OpenRouter en `~/.config/openrouter/.env`), añádelas a la lista del prompt o instálalas con `node tools/install.mjs entorno-consistente vervideo --target claude` (`--target codex` en Codex).
 
 Las skills de prompting no consumen créditos de AILAB. `personaje-consistente` usa tus créditos
 solo cuando generas hojas o voces con AILAB y pide tu aprobación antes de cada fase.
