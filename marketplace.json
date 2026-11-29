@@ -276,6 +276,31 @@
         "refinado-ugc"
       ],
       "workflow": "Aplica la LUT, separa voz y ambiente, comprueba la separación, aísla la voz, te ofrece cambiarla y monta el vídeo final junto al original."
+    },
+    {
+      "id": "search",
+      "category": "Investigación",
+      "icon": "scan",
+      "summary": "Investiga cualquier tema en web, redes, X, YouTube y GitHub, contrasta lo importante y responde en castellano con fuentes y fecha.",
+      "features": [
+        "Exploradores en paralelo por fuente",
+        "Modo profundo con contraste de las afirmaciones clave",
+        "Respuesta siempre en castellano con enlace y fecha en cada dato",
+        "Wiki local compatible con Obsidian que crece con cada búsqueda"
+      ],
+      "requirements": [
+        "Claude Code o Codex",
+        "Claves propias de Parallel (web) y twitterapi.io (X), opcionales: sin ellas se salta esa fuente",
+        "GitHub CLI y yt-dlp para GitHub y YouTube",
+        "La skill last30days, de otro autor, para redes (opcional)"
+      ],
+      "billing": "La skill es gratuita y no usa créditos de AILAB. Parallel, twitterapi.io y las demás fuentes se facturan en tu propia cuenta de cada servicio.",
+      "setup": "Instala la carpeta completa con el comando de la ficha o extrae el ZIP en ~/.claude/skills/ o ~/.codex/skills/. Guarda tus claves en ~/.config/search.env, nunca dentro de la skill ni en el chat.",
+      "example": "Usa $search --deep: compara los modelos de vídeo con IA para anuncios de producto y dime qué ha cambiado este mes.",
+      "workflow": "Revisa lo que ya sabe tu wiki, lanza exploradores por fuente, contrasta en modo profundo, guarda la nota y responde en castellano con enlaces, fechas y lo que no ha podido comprobar.",
+      "install_ids": [
+        "search"
+      ]
     }
   ]
 }

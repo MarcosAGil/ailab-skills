@@ -229,6 +229,20 @@
         "claude-code",
         "codex"
       ]
+    },
+    {
+      "id": "search",
+      "name": "Search",
+      "version": "1.1.0",
+      "channel": "beta",
+      "path": "skills/search",
+      "description": "Investigación multifuente con citas fechadas, wiki local y respuesta en castellano.",
+      "kind": "instructions",
+      "guide_references": [],
+      "clients": [
+        "claude-code",
+        "codex"
+      ]
     }
   ]
 }
