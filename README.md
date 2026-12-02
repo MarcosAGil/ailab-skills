@@ -72,6 +72,7 @@ claude plugin install ailab-v2@ailendra-labs
 | `vervideo` | Beta | Análisis completo o editorial de vídeos locales y URLs públicas, con Antigravity o tu clave de OpenRouter. |
 | `entorno-consistente` | Beta | Espacio consistente en Blender: cualquier vista, con personajes en posición y pose exactas, con Image Prompter y Nano Banana 2.1 en AILAB. |
 | `refinado-ugc` | Beta | Posproducción de UGC ya generado: color de cámara real y voz sin sonido metálico con AILAB. |
+| `reverse-any-video` | Beta | Reconstruye un vídeo como proyecto HyperFrames editable y genera con AILAB lo que no se puede hacer con código. |
 
 Las ocho skills de la comunidad son **100 % independientes y autocontenidas**, no dependen unas de otras ni rompen al actualizarse por separado, y sirven con cualquier plataforma que use Seedance 2.5 (con AILAB rinden mejor). `personaje-consistente` genera hojas y voces con tus créditos y tu aprobación en cada fase; `entorno-consistente` construye el espacio en Blender y genera sus vistas con AILAB, también con tus créditos y tu aprobación.
 
@@ -106,6 +107,7 @@ acredita por sí sola disponibilidad en producción.
 - Node.js 18.17 o posterior.
 - Para `ailab`: una cuenta de AILAB habilitada y créditos para las operaciones de pago.
 - Para `search`: tus claves de Parallel y twitterapi.io (opcionales), GitHub CLI y yt-dlp; para redes, la skill `last30days`.
+- Para `reverse-any-video`: Node.js, FFmpeg y la skill `hyperframes` (de otro autor); el plugin de AILAB y créditos solo si hay algo que generar.
 - Para `vervideo`: Python 3.9 o posterior, FFmpeg, FFprobe y yt-dlp. El modo completo usa la CLI de
   Antigravity si la tienes; sin ella, y para transcribir en modo mini, una API key propia de OpenRouter
   en `~/.config/openrouter/.env` (permisos `600`; nunca dentro de la skill ni en el chat).
@@ -172,3 +174,5 @@ controlan desde el servidor de AILAB.
 ## Licencia
 
 Este repositorio se publica bajo la [licencia MIT](LICENSE).
+
+Excepción: `skills/reverse-any-video` es una adaptación de la skill de HyperFrames (© HeyGen) y conserva su licencia Apache 2.0 (`skills/reverse-any-video/LICENSE.txt` y `NOTICE.md`).

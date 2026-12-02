@@ -10,9 +10,10 @@ const read = (relative) => fs.readFileSync(path.join(ROOT, relative), 'utf8');
 // AILAB publica README.md, el SKILL.md de cada skill y sus references (o guide_references) como
 // guide-knowledge.json, con un tope de 131.072 bytes. Este test reproduce esa construccion y exige
 // margen bajo el tope para que un cambio de documentacion no rompa la publicacion. Desde personaje-consistente 0.6.0
-// (19/11/2026) el objetivo es 121.000 bytes, cerca de un 7,7 % de margen; el tope de AILAB no cambia.
+// (19/11/2026) el objetivo era 121.000 bytes. Con reverse-any-video (2/12/2026) sube a 127.000, cerca de un 3 % de margen
+// sobre el tope de AILAB, que no cambia. Una skill mas obliga a rediseñar la seleccion de documentos de la guia.
 const GUIDE_LIMIT = 131072;
-const GUIDE_TARGET = 121000;
+const GUIDE_TARGET = 127000;
 
 function knowledgeBytes() {
   const registry = JSON.parse(read('registry.json'));
