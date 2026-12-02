@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29",
+  "updated_at": "2026-12-02",
   "skills": [
     {
       "id": "ailab",
@@ -237,6 +237,20 @@
       "channel": "beta",
       "path": "skills/search",
       "description": "Investigación multifuente con citas fechadas, wiki local y respuesta en castellano.",
+      "kind": "instructions",
+      "guide_references": [],
+      "clients": [
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "reverse-any-video",
+      "name": "Reverse any video",
+      "version": "0.1.0",
+      "channel": "beta",
+      "path": "skills/reverse-any-video",
+      "description": "Reconstruye un vídeo como proyecto HyperFrames editable y genera con AILAB lo que no se puede hacer con código.",
       "kind": "instructions",
       "guide_references": [],
       "clients": [

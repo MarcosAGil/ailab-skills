@@ -14,10 +14,10 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 test('el registro público y todas las skills son válidos', () => {
   const result = validateRepository();
   assert.equal(result.registry.schema_version, 1);
-  assert.deepEqual(result.registry.skills.map((skill) => skill.id), ['ailab', 'estilo-espontaneo-viral', 'estilo-amateur-ccd', 'estilo-ugc', 'estilo-cinematografico', 'estilo-spot-comercial', 'refinar-prompt', 'personaje-consistente', 'vervideo', 'entorno-consistente', 'refinado-ugc', 'search']);
+  assert.deepEqual(result.registry.skills.map((skill) => skill.id), ['ailab', 'estilo-espontaneo-viral', 'estilo-amateur-ccd', 'estilo-ugc', 'estilo-cinematografico', 'estilo-spot-comercial', 'refinar-prompt', 'personaje-consistente', 'vervideo', 'entorno-consistente', 'refinado-ugc', 'search', 'reverse-any-video']);
   assert.ok(result.results[0].files > 10);
   // Las skills oficiales de la comunidad publican en la guía de la web solo su SKILL.md.
-  for (const skill of [...result.registry.skills.slice(1, 8), result.registry.skills[9], result.registry.skills[10], result.registry.skills[11]]) assert.deepEqual(skill.guide_references, [], skill.id);
+  for (const skill of [...result.registry.skills.slice(1, 8), result.registry.skills[9], result.registry.skills[10], result.registry.skills[11], result.registry.skills[12]]) assert.deepEqual(skill.guide_references, [], skill.id);
   assert.equal(result.results.find((skill) => skill.id === 'vervideo').files, 9);
 });
 

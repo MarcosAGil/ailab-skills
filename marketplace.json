@@ -301,6 +301,31 @@
       "install_ids": [
         "search"
       ]
+    },
+    {
+      "id": "reverse-any-video",
+      "category": "Creación",
+      "icon": "workflow",
+      "summary": "Convierte un vídeo en un proyecto editable: lo mide, rehace cada capa y compara el resultado con el original fotograma a fotograma.",
+      "features": [
+        "Mide cortes, tiempos y movimientos para igualar el original",
+        "Texto, gráficos e interfaces rehechos como capas que puedes editar",
+        "Personas, animación pintada y voz generadas con AILAB solo si hacen falta",
+        "Comparación con el original antes de entregar"
+      ],
+      "requirements": [
+        "Plugin de AILAB y créditos solo si hay algo que generar",
+        "Node.js 18 y FFmpeg",
+        "La skill hyperframes, de otro autor"
+      ],
+      "billing": "La skill es gratuita. Medir, reconstruir y renderizar se hace en tu equipo. Lo que se genera con AILAB usa tus créditos y se te enseña el precio antes de enviarlo.",
+      "setup": "Instala antes el plugin de AILAB (ficha AILAB), la skill hyperframes, Node.js y FFmpeg, y luego esta skill con el comando de la ficha. Abre una conversación nueva e invoca $reverse-any-video.",
+      "example": "Usa $reverse-any-video con este anuncio mío: rehaz sus capas como proyecto editable y cambia el producto por el nuevo.",
+      "install_ids": [
+        "ailab",
+        "reverse-any-video"
+      ],
+      "workflow": "Mide el vídeo, rehace el texto y los gráficos, te pregunta quién aparece si hay personas, enseña el coste de lo que generaría con AILAB y entrega el proyecto con la comparación frente al original."
     }
   ]
 }

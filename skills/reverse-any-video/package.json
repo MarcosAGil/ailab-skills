@@ -1,0 +1,7 @@
+{
+  "name": "reverse-any-video",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "Reconstruye un vídeo como proyecto HyperFrames editable y genera con AILAB lo que haga falta."
+}
