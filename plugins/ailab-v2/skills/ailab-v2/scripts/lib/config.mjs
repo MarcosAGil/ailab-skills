@@ -6,7 +6,7 @@ import path from 'node:path';
 import { repositoryRoot } from './folder.mjs';
 import { UserError, clean } from './text.mjs';
 
-export const VERSION = '3.0.0';
+export const VERSION = '3.0.1';
 export const PRODUCTION_ORIGIN = 'https://ailab.ailendra.com';
 export const API_PREFIX = '/api/v1';
 export const APPROVAL_PATH = '/cuenta/dispositivo';

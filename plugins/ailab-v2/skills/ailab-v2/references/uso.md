@@ -21,11 +21,17 @@
   WAV, FLAC, OGG, M4A, AAC) hasta 150 MB. El contenido tiene que ser del tipo de su extensión.
 - `generacion:<id>:<posición>` usa un resultado tuyo como referencia.
 - Los enlaces no valen. Descarga el archivo solo si la persona lo pide.
+- Con un fondo transparente u opaco forzado (Nano Banana 3), las referencias tienen que ser
+  PNG o JPEG: un WebP para `prepare` con el motivo y sin gastar. Con fondo automático vale.
+- Un resultado 8K puede pesar más de 30 MB. Si usarlo como referencia con `generacion:` falla
+  por tamaño, no lo fuerces: usa una resolución menor para reutilizarlo.
 
 ## Resultados
 
 Se guardan en `~/Downloads/AILAB/<generación>/` o en `--output <carpeta>`. Nunca se
-sobrescribe un archivo. Repetir `status` no genera ni cobra.
+sobrescribe un archivo. La extensión sale del archivo que devuelve el servidor (por ejemplo
+`.png` o `.jpg`). Con fondo transparente el resultado es un PNG con canal alfa y se guarda
+tal cual, sin convertirlo. Repetir `status` no genera ni cobra.
 
 ## Precio
 
