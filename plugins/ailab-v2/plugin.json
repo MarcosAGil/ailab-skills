@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ailab-v2",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "Genera imagen, vídeo, voz, audio y más con AILAB V2, la plataforma nueva (ailab.ailendra.com), desde Claude Code o Codex, con tu cuenta y tus créditos. Trabaja con Proyectos compartidos con la web. Solo para cuentas ya trasladadas a AILAB V2: si sigues en la AILAB anterior, usa el plugin ailab.",
   "author": {
     "name": "Ailendra Labs",
