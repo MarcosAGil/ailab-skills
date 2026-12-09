@@ -71,6 +71,7 @@ claude plugin install ailab-v2@ailendra-labs
 | `search` | Beta | Investigación multifuente con citas fechadas y wiki local; responde siempre en castellano. |
 | `vervideo` | Beta | Análisis completo o editorial de vídeos locales y URLs públicas, con Antigravity o tu clave de OpenRouter. |
 | `entorno-consistente` | Beta | Espacio consistente en Blender: cualquier vista, con personajes en posición y pose exactas, con Image Prompter y Nano Banana 2.1 en AILAB. |
+| `3d-consistente` | Beta | Producto real consistente con Blender y AILAB: escala real, producto en mano, etiqueta fiel, campaña multicámara, movimiento de cámara y dirección de luz. |
 | `refinado-ugc` | Beta | Posproducción de UGC ya generado: color de cámara real y voz sin sonido metálico con AILAB. |
 | `reverse-any-video` | Beta | Reconstruye un vídeo como proyecto HyperFrames editable y genera con AILAB lo que no se puede hacer con código. |
 
@@ -118,6 +119,8 @@ acredita por sí sola disponibilidad en producción.
 - Para `refinado-ugc`: FFmpeg, FFprobe, Python 3.9 o posterior con `numpy` y el plugin de AILAB.
 - Para `entorno-consistente`: Blender 4.2 o posterior, el MCP de Blender (`uvx mcp-for-blender`),
   Python 3.9 o posterior con Pillow y el plugin de AILAB; FFmpeg opcional.
+- Para `3d-consistente`: Blender 4.2 o posterior, Python 3.9 o posterior con Pillow, Node.js 18 y el
+  plugin de AILAB; FFmpeg y el MCP de Blender, opcionales.
 
 ## Instalación manual de las skills
 

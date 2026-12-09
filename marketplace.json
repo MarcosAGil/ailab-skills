@@ -253,6 +253,32 @@
       "workflow": "Comprueba tu equipo, construye el espacio en Blender y te enseña el visor web, aplica materiales y luz, coloca a los personajes, renderiza cada vista, pide el prompt a Image Prompter y genera con Nano Banana 2.1. Revisa cada imagen con contornos y corrige solo lo que falla. Se detiene antes de cada gasto."
     },
     {
+      "id": "3d-consistente",
+      "category": "Creación",
+      "icon": "workflow",
+      "summary": "Haz que la IA respete tu producto real: Blender fija el tamaño, la posición, la cámara y la luz, y la IA pone el realismo con las fotos reales del producto.",
+      "features": [
+        "Siete flujos: escala real, producto en mano, etiqueta fiel, campaña multicámara, movimiento de cámara, dirección de luz y despiece (beta)",
+        "Previs en Blender con cámara de óptica real y regla para comprobar medidas",
+        "Prompt con las fotos reales como fuente de etiquetas, logos y materiales",
+        "Imagen con Seedream 5.5, Nano Banana 2.1 u otro modelo de AILAB, y control contra el previs"
+      ],
+      "requirements": [
+        "Blender 4.2 o posterior; el MCP de Blender es opcional",
+        "Python 3.9 con Pillow y Node.js 18",
+        "Plugin de AILAB y créditos para generar",
+        "FFmpeg opcional para vídeos y GIFs del previs"
+      ],
+      "billing": "La skill es gratuita. Cada imagen o vídeo que generes con AILAB usa tus créditos; antes de gastar te enseña el modelo, cuántas imágenes y el coste, y solo gasta cuando tú lo pides.",
+      "setup": "Instala antes el plugin de AILAB (ficha AILAB) y Blender, y luego esta skill con el comando de la ficha. Abre una conversación nueva e invoca $3d-consistente: su primer paso comprueba tu equipo y te dice qué falta.",
+      "example": "Usa $3d-consistente con estas fotos de mis tres botes de crema: quiero un bodegón con los tres a escala real, la etiqueta exacta y la luz entrando desde la izquierda.",
+      "install_ids": [
+        "ailab",
+        "3d-consistente"
+      ],
+      "workflow": "Comprueba tu equipo, te pregunta lo que la IA no puede adivinar (medidas, fotos, arte de la etiqueta), monta el previs en Blender y espera tu visto bueno del encuadre. Después escribe el prompt, genera con AILAB y revisa cada imagen contra el previs y las fotos reales. Se detiene antes de cada gasto."
+    },
+    {
       "id": "refinado-ugc",
       "category": "Creación",
       "icon": "workflow",

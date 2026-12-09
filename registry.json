@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02",
+  "updated_at": "2026-12-09",
   "skills": [
     {
       "id": "ailab",
@@ -201,6 +201,28 @@
           "--help"
         ],
         "expect": "--escena"
+      },
+      "guide_references": [],
+      "clients": [
+        "claude-code",
+        "codex"
+      ]
+    },
+    {
+      "id": "3d-consistente",
+      "name": "3D consistente",
+      "version": "0.1.0",
+      "channel": "beta",
+      "path": "skills/3d-consistente",
+      "description": "Producto real consistente con Blender y AILAB: escala, etiqueta, mano, campaña, cámara y luz.",
+      "minimum_python": "3.9",
+      "self_test": {
+        "command": "python3",
+        "args": [
+          "scripts/posicion_etiqueta.py",
+          "--help"
+        ],
+        "expect": "--alto-mm"
       },
       "guide_references": [],
       "clients": [

@@ -55,7 +55,7 @@ Instala estas skills oficiales de la comunidad de Ailendra Labs en este agente: 
 | `refinar-prompt` | Auditoría crítica neutra y Modo Reparar posgeneración para prompts de Seedance 2.5. |
 | `personaje-consistente` | Personaje de IA consistente entre vídeos: ficha, hojas de referencia y voz. |
 
-Si quieres también **Entorno consistente** (`entorno-consistente`, espacios consistentes con Blender y Nano Banana 2.1) o **Ver vídeo** (`vervideo`, análisis de vídeo con Antigravity o con tu clave de OpenRouter en `~/.config/openrouter/.env`), añádelas a la lista del prompt o instálalas con `node tools/install.mjs entorno-consistente vervideo --target claude` (`--target codex` en Codex).
+Si quieres también **Entorno consistente** (`entorno-consistente`, espacios consistentes con Blender y Nano Banana 2.1), **3D consistente** (`3d-consistente`, tu producto real a escala, con su etiqueta y su luz, con Blender y AILAB) o **Ver vídeo** (`vervideo`, análisis de vídeo con Antigravity o con tu clave de OpenRouter en `~/.config/openrouter/.env`), añádelas a la lista del prompt o instálalas con `node tools/install.mjs entorno-consistente 3d-consistente vervideo --target claude` (`--target codex` en Codex).
 
 Las skills de prompting no consumen créditos de AILAB. `personaje-consistente` usa tus créditos
 solo cuando generas hojas o voces con AILAB y pide tu aprobación antes de cada fase.
