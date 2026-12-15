@@ -289,7 +289,7 @@ export async function drafts(argv) {
   const wanted = one(options, 'modelo');
   const query = new URLSearchParams();
   if (wanted !== undefined) query.set('model', findModel(await catalogItems(session.api), wanted).id);
-  const page = await session.api('GET', '/generations/drafts' + (query.size ? '?' + query : ''));
+  const page = await session.api('GET', '/generations/drafts' + (query.toString() ? '?' + query : ''));
   const lines = (page.items || []).map((item) =>
     [
       clean(item.id, 36), clean(item.status, 30), Number(item.seconds) + ' s', 'caduca ' + clean(item.expiresAt, 30),
