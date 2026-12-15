@@ -26,6 +26,22 @@
 - Un resultado 8K puede pesar más de 30 MB. Si usarlo como referencia con `generacion:` falla
   por tamaño, no lo fuerces: usa una resolución menor para reutilizarlo.
 
+## Kling 4.5 Preview
+
+`kling-4-5-preview` (vídeo con sonido generado). Mira `info` para los campos exactos.
+
+- Texto a vídeo: solo `--prompt`. Imagen a vídeo: primer fotograma obligatorio y último
+  opcional; en el prompt se citan como `@image_1` y `@image_2`. La proporción solo se elige
+  en texto a vídeo.
+- La duración es de 3 a 45 segundos y se pide siempre: no hay modo automático.
+- La resolución es 1080p o 480p (borrador, más barato para probar).
+- El sonido lo genera el modelo y no se puede desactivar. No prometas voces ni música concretas.
+- De un borrador a 1080p: `drafts --modelo kling-4-5-preview-draft-1080p` lista los borradores
+  480p de Kling 4.5 Preview (sin `--modelo` salen solo los de Seedance 2.5). Después
+  `prepare kling-4-5-preview-draft-1080p --draft_task_id <id>` y, con la confirmación,
+  `submit`. No admite más campos: se cobra como 1080p de la misma duración que el borrador.
+- El precio sale siempre de `prepare`; no lo calcules.
+
 ## Resultados
 
 Se guardan en `~/Downloads/AILAB/<generación>/` o en `--output <carpeta>`. Nunca se

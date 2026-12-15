@@ -282,10 +282,19 @@ export async function history(argv) {
 }
 
 export async function drafts(argv) {
-  command(argv);
-  const page = await account().api('GET', '/generations/drafts');
+  const { options } = command(argv, { options: ['modelo'] });
+  const session = account();
+  // Sin --modelo el servidor lista solo los de Seedance 2.5. Con el modelo de subida (por ejemplo
+  // kling-4-5-preview-draft-1080p) lista los borradores de la familia que ese modelo sube.
+  const wanted = one(options, 'modelo');
+  const query = new URLSearchParams();
+  if (wanted !== undefined) query.set('model', findModel(await catalogItems(session.api), wanted).id);
+  const page = await session.api('GET', '/generations/drafts' + (query.size ? '?' + query : ''));
   const lines = (page.items || []).map((item) =>
-    [clean(item.id, 36), clean(item.status, 30), Number(item.seconds) + ' s', 'caduca ' + clean(item.expiresAt, 30)].join(' · '));
+    [
+      clean(item.id, 36), clean(item.status, 30), Number(item.seconds) + ' s', 'caduca ' + clean(item.expiresAt, 30),
+      ...(item.modelId ? [clean(item.modelId, 120)] : []),
+    ].join(' · '));
   print(lines.length ? lines : ['No hay borradores.']);
 }
 

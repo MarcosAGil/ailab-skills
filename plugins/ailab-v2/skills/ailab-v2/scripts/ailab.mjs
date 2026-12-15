@@ -25,7 +25,7 @@ Crear
           [--proyecto <clave> [--crear-proyecto [--color c]] | --sin-proyecto]
   submit <preparación> --confirmado <créditos>
   status <generación> [--wait segundos] [--output carpeta]
-  pendientes | drafts | historial [--proyecto <clave> | --sin-proyecto]
+  pendientes | drafts [--modelo <modelo de subida>] | historial [--proyecto <clave> | --sin-proyecto]
 
 Proyectos
   proyectos [--estado abiertos|cerrados|todos] [--buscar texto]

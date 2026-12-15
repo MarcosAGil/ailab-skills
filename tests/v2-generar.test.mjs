@@ -281,3 +281,54 @@ test('descarga cortada, carpeta enlazada o dirección insegura: la generación n
   assert.match(await api.fails(['status', id, '--output', api.folder('salida-2')]), /no segura/);
   assert.equal(api.sent().length, 1);
 });
+
+test('drafts: con --modelo pide ?model= y sin él no manda nada, con el modelo de origen en la línea', async (t) => {
+  const api = await connected(t);
+  const KLING = 'kling-4-5-preview-draft-1080p';
+  const draft = (modelId) => ({ id: '11111111-1111-4111-8111-111111111111', status: 'succeeded', seconds: 10, expiresAt: '2027-01-01T00:00:00.000Z', modelId });
+  api.once((call) => call.url.pathname === '/api/v1/catalog', (call, normal) => {
+    const body = normal().body;
+    body.items.push({ id: KLING, name: 'Kling 4.5 Preview: borrador a 1080p', modality: 'video', inputSchema: { type: 'object', additionalProperties: false, required: ['draft_task_id'], properties: { draft_task_id: { type: 'string' } } } });
+    return { body };
+  });
+  const listed = (call) => call.url.pathname === '/api/v1/generations/drafts';
+  api.once(listed, () => ({ body: { items: [draft('kling-4-5-preview')] } }));
+  const withModel = await api.ok(['drafts', '--modelo', KLING]);
+  assert.match(withModel, /10 s · caduca 2027-01-01T00:00:00.000Z · kling-4-5-preview/);
+  api.once(listed, () => ({ body: { items: [draft('seedance-2-5')] } }));
+  assert.match(await api.ok(['drafts']), /seedance-2-5/);
+  const calls = api.calls.filter(listed);
+  assert.equal(calls[0].url.search, '?model=' + KLING);
+  assert.equal(calls[1].url.search, '');
+  assert.match(await api.fails(['drafts', '--modelo', 'no-existe']), /no está en el catálogo/);
+  assert.match(await api.fails(['drafts', '--otra', 'x']), /Opción desconocida/);
+});
+
+test('la subida de un borrador de Kling 4.5 se prepara con solo draft_task_id y sin campos de más', async (t) => {
+  const api = await connected(t);
+  const KLING = 'kling-4-5-preview-draft-1080p';
+  const variants = ['kling-4-5-preview', KLING];
+  const schemas = {
+    'kling-4-5-preview': { type: 'object', additionalProperties: false, required: ['prompt', 'duration'], properties: { prompt: { type: 'string', maxLength: 2500 }, duration: { type: 'integer', minimum: 3, maximum: 45, default: 10 }, resolution: { type: 'string', enum: ['1080p', '480p'] }, aspect_ratio: { type: 'string', enum: ['auto', '16:9', '9:16'] } } },
+    [KLING]: { type: 'object', additionalProperties: false, required: ['draft_task_id'], properties: { draft_task_id: { type: 'string' } } },
+  };
+  api.hooks.push((call, normal) => {
+    if (call.url.pathname !== '/api/v1/catalog') return undefined;
+    const body = normal().body;
+    for (const id of variants) body.items.push({ id, name: id, modality: 'video', inputSchema: schemas[id] });
+    return { body };
+  });
+  api.price = { credits: 402 };
+  const draftId = '22222222-2222-4222-8222-222222222222';
+  // Las variantes pasan la validación local del esquema.
+  await api.ok(['prepare', 'kling-4-5-preview', '--prompt', 'un zorro', '--duration', '10', '--resolution', '480p']);
+  await api.fails(['prepare', 'kling-4-5-preview', '--prompt', 'un zorro', '--duration', '46']);
+  // La subida solo admite draft_task_id.
+  await api.fails(['prepare', KLING, '--draft_task_id', draftId, '--prompt', 'otro']);
+  const out = await api.ok(['prepare', KLING, '--draft_task_id', draftId]);
+  const [, id, credits] = out.match(/submit ([0-9a-f-]{36}) --confirmado (\d+)/);
+  assert.equal(credits, '402');
+  await api.ok(['submit', id, '--confirmado', credits]);
+  const [call] = api.sent();
+  assert.deepEqual(call.body, { model: KLING, input: { draft_task_id: draftId }, maxCredits: 402 });
+});
